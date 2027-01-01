@@ -6,6 +6,7 @@
   <title>Morning News Briefing — Friday, 1 January 2027</title>
   <meta name="description" content="Daily morning news briefing for Friday, 1 January 2027: top five UK, global, and Hong Kong stories formatted for Read Aloud in any browser." />
   <meta name="theme-color" content="#f7f3eb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c3426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23fcfaf5'%3EM%3C/text%3E%3C/svg%3E" />
   <style>
 :root {
   --paper: #f7f3eb;
@@ -29,6 +30,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -462,7 +467,10 @@ a:focus-visible {
 }
 
 .reader-status {
-  margin-left: 0.35rem;
+  margin-left: 0.25rem;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 0.78rem;
   color: var(--muted);
   white-space: nowrap;
@@ -494,7 +502,7 @@ a:focus-visible {
 }
 
 .reader-voice-field select {
-  max-width: 195px;
+  max-width: 172px;
   text-overflow: ellipsis;
 }
 
@@ -741,7 +749,7 @@ a:focus-visible {
     </nav>
 
     <div class="edition-meta" aria-hidden="true">
-      <span>Morning Edition · 01 January 2027 &middot; Updated 10:34 GMT</span>
+      <span>Morning Edition · 01 January 2027 &middot; Updated 10:37 GMT</span>
       <span class="edge-tip">Edge shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
     </div>
 
