@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "feeds.json"
 TEMPLATE_PATH = ROOT / "templates" / "briefing.html"
 CSS_PATH = ROOT / "templates" / "styles.css"
+JS_PATH = ROOT / "templates" / "reader.js"
 OUTPUT_DIR = ROOT / "site"
 OUTPUT_HTML = OUTPUT_DIR / "index.html"
 OUTPUT_JSON = OUTPUT_DIR / "briefing.json"
@@ -662,6 +663,7 @@ def estimate_minutes(total_words: int, wpm: int = 155) -> int:
 def render_html(briefing: dict[str, Any]) -> str:
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     css = CSS_PATH.read_text(encoding="utf-8")
+    js = JS_PATH.read_text(encoding="utf-8")
 
     nav_links = []
     section_blocks = []
@@ -677,6 +679,7 @@ def render_html(briefing: dict[str, Any]) -> str:
         for idx, story in enumerate(sec["stories"], start=1):
             ordinal = ORDINAL_WORDS[idx - 1] if idx <= len(ORDINAL_WORDS) else str(idx)
             num_label = f"{idx:02d}"
+            story_dom_id = f"{sec['id']}-story-{idx}"
             title_esc = html.escape(story["title"])
             spoken_title_esc = html.escape(story["spoken_title"])
             summary_esc = html.escape(story["summary"])
@@ -687,7 +690,7 @@ def render_html(briefing: dict[str, Any]) -> str:
             if url_esc:
                 subtle_link = (
                     f'<a class="story-ext" href="{url_esc}" target="_blank" '
-                    f'rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
+                    f'rel="noopener noreferrer" tabindex="-1">'
                     f'Open original article &#8599;</a>'
                 )
                 source_items.append(
@@ -698,13 +701,16 @@ def render_html(briefing: dict[str, Any]) -> str:
                 )
 
             articles.append(
-                f"""<article class="story" id="{sec['id']}-story-{idx}">
+                f"""<article class="story" id="{story_dom_id}">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">{num_label}</span>
     <span class="sr-only">Story {ordinal}. </span>{spoken_title_esc}
   </h3>
   <p class="story-body">{summary_esc} <span class="story-credit">Reported by {source_esc}.</span></p>
-  {subtle_link}
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="{story_dom_id}">Listen &#9656;</button>
+    {subtle_link}
+  </div>
 </article>"""
             )
 
@@ -732,9 +738,10 @@ def render_html(briefing: dict[str, Any]) -> str:
 
     replacements = {
         "{{INLINE_CSS}}": css,
+        "{{INLINE_JS}}": js,
         "{{PAGE_TITLE}}": html.escape(f"{briefing['title']} — {briefing['date_spoken']}"),
         "{{META_DESCRIPTION}}": html.escape(
-            f"Daily morning news briefing for {briefing['date_spoken']}: top five UK, global, and Hong Kong stories formatted for Microsoft Edge Read Aloud."
+            f"Daily morning news briefing for {briefing['date_spoken']}: top five UK, global, and Hong Kong stories formatted for Read Aloud in any browser."
         ),
         "{{EDITION_LABEL}}": html.escape(briefing["edition_label"]),
         "{{DATE_SPOKEN}}": html.escape(briefing["date_spoken"]),

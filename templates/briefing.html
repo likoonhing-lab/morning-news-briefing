@@ -24,8 +24,49 @@
 
     <div class="edition-meta" aria-hidden="true">
       <span>{{EDITION_LABEL}} &middot; {{UPDATED_TIME_LABEL}}</span>
-      <span class="edge-tip">Edge Read Aloud: press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
+      <span class="edge-tip">Edge shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
     </div>
+
+    <section id="reader-controls" class="reader-bar" aria-label="Read aloud controls">
+      <div class="reader-primary">
+        <button id="reader-toggle" class="reader-btn reader-btn-primary" type="button" aria-pressed="false" aria-label="Read this news briefing aloud">
+          <svg id="reader-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5z"/></svg>
+          <svg id="reader-icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><path d="M3.5 2.5h3v11h-3v-11zm6 0h3v11h-3v-11z"/></svg>
+          <span id="reader-toggle-label">Read aloud</span>
+        </button>
+        <button id="reader-prev" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Previous story" title="Previous story">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5h1.8v11H3v-11zm3.4 5.5L13 2.5v11L6.4 8z"/></svg>
+        </button>
+        <button id="reader-next" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Next story" title="Next story">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 2.5H13v11h-1.8v-11zM3 2.5L9.6 8 3 13.5v-11z"/></svg>
+        </button>
+        <button id="reader-stop" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Stop reading" title="Stop">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/></svg>
+        </button>
+        <span id="reader-status" class="reader-status" role="status" aria-live="polite">Ready</span>
+      </div>
+
+      <div class="reader-options">
+        <label class="reader-field">
+          <span class="sr-only">Reading speed</span>
+          <select id="reader-rate" aria-label="Reading speed">
+            <option value="0.9">0.9&times;</option>
+            <option value="1" selected>1.0&times;</option>
+            <option value="1.15">1.15&times;</option>
+            <option value="1.3">1.3&times;</option>
+            <option value="1.5">1.5&times;</option>
+          </select>
+        </label>
+        <label class="reader-field reader-voice-field">
+          <span class="sr-only">Voice</span>
+          <select id="reader-voice" aria-label="Reading voice">
+            <option value="">Default English</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="reader-unsupported" class="reader-note" hidden>Built-in speech is unavailable in this browser. Open this page in Microsoft Edge and press Ctrl + Shift + U to listen.</p>
+    </section>
 
     <main id="morning-briefing" class="briefing">
       <header class="masthead">
@@ -55,5 +96,9 @@
       <p>Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
     </footer>
   </div>
+
+  <script>
+{{INLINE_JS}}
+  </script>
 </body>
 </html>

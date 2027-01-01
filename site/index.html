@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morning News Briefing — Friday, 1 January 2027</title>
-  <meta name="description" content="Daily morning news briefing for Friday, 1 January 2027: top five UK, global, and Hong Kong stories formatted for Microsoft Edge Read Aloud." />
+  <meta name="description" content="Daily morning news briefing for Friday, 1 January 2027: top five UK, global, and Hong Kong stories formatted for Read Aloud in any browser." />
   <meta name="theme-color" content="#f7f3eb" />
   <style>
 :root {
@@ -322,9 +322,47 @@ a:focus-visible {
   font-style: italic;
 }
 
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+}
+
+@media (min-width: 640px) {
+  .story-actions {
+    margin-left: 2.05rem;
+  }
+}
+
+.story-listen {
+  appearance: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.story-listen:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-listen.is-active {
+  color: var(--ink);
+}
+
 .story-ext {
   display: inline-block;
-  margin-top: 0.65rem;
   font-family: var(--font-sans);
   font-size: 0.79rem;
   color: var(--muted);
@@ -332,15 +370,159 @@ a:focus-visible {
   letter-spacing: 0.01em;
 }
 
-@media (min-width: 640px) {
-  .story-ext {
-    margin-left: 2.05rem;
-  }
-}
-
 .story-ext:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* Sticky cross-browser Read Aloud control bar */
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.72rem 0.9rem;
+  margin: 0.9rem -0.9rem 0;
+  background: rgba(247, 243, 235, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.reader-bar.is-active {
+  background: rgba(252, 250, 245, 0.97);
+  border-bottom-color: var(--accent);
+  box-shadow: 0 6px 18px -14px rgba(36, 30, 24, 0.35);
+}
+
+.reader-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 2.15rem;
+  padding: 0 0.95rem;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--paper-elevated);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.reader-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: #ffffff;
+}
+
+.reader-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.reader-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.reader-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fcfaf5;
+}
+
+.reader-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.reader-btn-icon {
+  width: 2.15rem;
+  padding: 0;
+}
+
+.reader-status {
+  margin-left: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reader-options {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.reader-field select {
+  height: 2.15rem;
+  max-width: 100%;
+  padding: 0 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--paper-elevated);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.reader-field select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.reader-voice-field select {
+  max-width: 195px;
+  text-overflow: ellipsis;
+}
+
+.reader-note {
+  width: 100%;
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+/* Gentle live highlight while reading aloud */
+.masthead.is-reading,
+.story.is-reading,
+.sign-off.is-reading,
+.section-spoken-heading.is-reading {
+  background-color: var(--paper-elevated);
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 1rem;
+  padding-right: 0.85rem;
+  margin-left: -1rem;
+  margin-right: -0.85rem;
+  border-radius: 0 3px 3px 0;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.section-spoken-heading.is-reading {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
 }
 
 /* Sign-off */
@@ -459,6 +641,33 @@ a:focus-visible {
 }
 
 /* Responsive polish for narrow phones */
+@media (max-width: 580px) {
+  .reader-bar {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .reader-options {
+    width: 100%;
+  }
+
+  .reader-voice-field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .reader-voice-field select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .reader-status {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 1.05rem;
@@ -477,6 +686,16 @@ a:focus-visible {
     font-size: 1.02rem;
     line-height: 1.72;
   }
+
+  .masthead.is-reading,
+  .story.is-reading,
+  .sign-off.is-reading,
+  .section-spoken-heading.is-reading {
+    margin-left: -0.65rem;
+    margin-right: -0.65rem;
+    padding-left: 0.65rem;
+    padding-right: 0.55rem;
+  }
 }
 
 /* Print edition */
@@ -490,6 +709,8 @@ a:focus-visible {
 
   .edition-nav,
   .edge-tip,
+  .reader-bar,
+  .story-actions,
   .story-ext,
   .skip-link {
     display: none;
@@ -520,9 +741,50 @@ a:focus-visible {
     </nav>
 
     <div class="edition-meta" aria-hidden="true">
-      <span>Morning Edition · 01 January 2027 &middot; Updated 10:25 GMT</span>
-      <span class="edge-tip">Edge Read Aloud: press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
+      <span>Morning Edition · 01 January 2027 &middot; Updated 10:34 GMT</span>
+      <span class="edge-tip">Edge shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
     </div>
+
+    <section id="reader-controls" class="reader-bar" aria-label="Read aloud controls">
+      <div class="reader-primary">
+        <button id="reader-toggle" class="reader-btn reader-btn-primary" type="button" aria-pressed="false" aria-label="Read this news briefing aloud">
+          <svg id="reader-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5z"/></svg>
+          <svg id="reader-icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><path d="M3.5 2.5h3v11h-3v-11zm6 0h3v11h-3v-11z"/></svg>
+          <span id="reader-toggle-label">Read aloud</span>
+        </button>
+        <button id="reader-prev" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Previous story" title="Previous story">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5h1.8v11H3v-11zm3.4 5.5L13 2.5v11L6.4 8z"/></svg>
+        </button>
+        <button id="reader-next" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Next story" title="Next story">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 2.5H13v11h-1.8v-11zM3 2.5L9.6 8 3 13.5v-11z"/></svg>
+        </button>
+        <button id="reader-stop" class="reader-btn reader-btn-icon" type="button" disabled aria-label="Stop reading" title="Stop">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/></svg>
+        </button>
+        <span id="reader-status" class="reader-status" role="status" aria-live="polite">Ready</span>
+      </div>
+
+      <div class="reader-options">
+        <label class="reader-field">
+          <span class="sr-only">Reading speed</span>
+          <select id="reader-rate" aria-label="Reading speed">
+            <option value="0.9">0.9&times;</option>
+            <option value="1" selected>1.0&times;</option>
+            <option value="1.15">1.15&times;</option>
+            <option value="1.3">1.3&times;</option>
+            <option value="1.5">1.5&times;</option>
+          </select>
+        </label>
+        <label class="reader-field reader-voice-field">
+          <span class="sr-only">Voice</span>
+          <select id="reader-voice" aria-label="Reading voice">
+            <option value="">Default English</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="reader-unsupported" class="reader-note" hidden>Built-in speech is unavailable in this browser. Open this page in Microsoft Edge and press Ctrl + Shift + U to listen.</p>
+    </section>
 
     <main id="morning-briefing" class="briefing">
       <header class="masthead">
@@ -544,38 +806,53 @@ a:focus-visible {
     <article class="story" id="uk-story-1">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">01</span>
-    <span class="sr-only">Story one. </span>Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out.
+    <span class="sr-only">Story one. </span>Storm Eric ushers in UK new year with snow, ice and wind warnings.
   </h3>
-  <p class="story-body">Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired. A subsidiary of the UK&#x27;s largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, &quot;unlawfully&quot; collected direct debits from thousands of pet owners, legal filings set out. Independent Vetcare Limited (IVL), which is part owned by the Swiss conglomerate Nestlé and operates about 900 UK practices employing about 8,000 vets and veterinary nurses, is locked in a long-running dispute with Clifford and Jacqueline Lay, a husband and wife team who set up a payment processing startup acquired by the vet group in 2020. <span class="story-credit">Reported by The Guardian.</span></p>
-  <a class="story-ext" href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <p class="story-body">Snow expected in parts of Wales, Midlands and southern England after man dies in Cairngorms &#x27;small avalanche&#x27;. Storm Eric will bring heavy rain, strong winds and snow in England and Wales on New Year&#x27;s Day, while climbers in the Scottish Highlands have been urged to take extra care after the death of a mountaineer in the Cairngorms. Weather warnings remain in place across large parts of the UK on Friday. <span class="story-credit">Reported by The Guardian.</span></p>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="uk-story-1">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="uk-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
-    <span class="sr-only">Story two. </span>Storm Eric ushers in UK new year with snow, ice and wind warnings.
+    <span class="sr-only">Story two. </span>Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out.
   </h3>
-  <p class="story-body">Snow expected in parts of Wales, Midlands and southern England, with ice warnings covering much of Scotland. Weather warnings are in place across parts of the UK as Storm Eric is forecast to bring heavy rain, strong winds and snow on New Year&#x27;s Day. The Met Office said a low-pressure system meant snow was expected in parts of Wales, the southern Midlands and central southern England early on Friday. <span class="story-credit">Reported by The Guardian.</span></p>
-  <a class="story-ext" href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <p class="story-body">Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired. A subsidiary of the UK&#x27;s largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, &quot;unlawfully&quot; collected direct debits from thousands of pet owners, legal filings set out. Independent Vetcare Limited (IVL), which is part owned by the Swiss conglomerate Nestlé and operates about 900 UK practices employing about 8,000 vets and veterinary nurses, is locked in a long-running dispute with Clifford and Jacqueline Lay, a husband and wife team who set up a payment processing startup acquired by the vet group in 2020. <span class="story-credit">Reported by The Guardian.</span></p>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="uk-story-2">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="uk-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
     <span class="sr-only">Story three. </span>Energy bills rise for millions as price cap jumps by 26 percent.
   </h3>
   <p class="story-body">Regulator Ofgem&#x27;s new price cap has now taken effect, pushing up the cost of domestic energy by 26 percent for those on variable tariffs in England, Scotland and Wales. The rising costs, which come as temperatures dip, reflect the higher price of wholesale gas, caused primarily by the impact of the Iran war. The government will start making one-off 100 pounds payments to more than 20 million households from Monday but charities say debt and illness could rise. <span class="story-credit">Reported by BBC News.</span></p>
-  <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="uk-story-3">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="uk-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
     <span class="sr-only">Story four. </span>Lifelong smoking ban for under-18s starts in UK.
   </h3>
   <p class="story-body">A new law banning the sale of cigarettes and tobacco to anyone born on or after 1 January 2009 has come into force in the UK. The law means children who turn 18 from Friday onwards will never be able to buy cigarettes or tobacco legally, as part of government plans to create a smoke-free generation. The ban will protect future generations by preventing hundreds of thousands of strokes, lung cancers and smoking-linked deaths by the end of the century, and reduce pressure on the health service, the government says. <span class="story-credit">Reported by BBC News.</span></p>
-  <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="uk-story-4">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="uk-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
     <span class="sr-only">Story five. </span>UK launches tariffs on high-carbon imports to level playing field for domestic firms.
   </h3>
   <p class="story-body">Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel. High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate. However, some experts have warned that developing countries could be placed at a disadvantage by the UK&#x27;s new system of green tariffs and say it should be adjusted. <span class="story-credit">Reported by The Guardian.</span></p>
-  <a class="story-ext" href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="uk-story-5">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article>
   </div>
 </section>
@@ -591,35 +868,50 @@ a:focus-visible {
     <span class="sr-only">Story one. </span>After 30 years, is the ANC&#x27;s domination of South African politics fading?
   </h3>
   <p class="story-body">Failure to improve people&#x27;s lives and persistent corruption allegations cost the party dearly in recent elections. As the dust settled on November&#x27;s local elections, South Africans faced a familiar sight: the once mighty African National Congress in decline. As the party prepares to choose a new leader next year, the former liberation movement has so far been unable to make the changes needed to turn its fortunes around. Voters across the country were fed up with the dire state of their municipalities, from water and power cuts to potholes and uncollected rubbish. <span class="story-credit">Reported by The Guardian.</span></p>
-  <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="global-story-1">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="global-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
     <span class="sr-only">Story two. </span>More than 40 dead and dozens missing in Kashmir avalanche that buried village.
   </h3>
   <p class="story-body">Rescue operations have entered their second day after a massive avalanche hit a remote village in Indian-administered Kashmir, leaving more than 40 people dead and dozens missing, local officials said. The death toll is expected to go up - a federal minister earlier put the number at 65, saying bad weather conditions were impeding the recovery of bodies. The avalanche buried homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir. <span class="story-credit">Reported by BBC News.</span></p>
-  <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cw0778394981o" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="global-story-2">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cw0778394981o" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="global-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
     <span class="sr-only">Story three. </span>Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order.
   </h3>
   <p class="story-body">Ruling junta&#x27;s &#x27;unlawful&#x27; order could leave Mahamid nomads stateless, say rights groups. Tens of thousands of Arab nomads have fled Niger ahead of a 31 December deadline for them to leave the country over alleged support for jihadists. The interior minister, Gen Mohamed Toumba, announced the expulsion of the Mahamid Arabs in April, alleging that some of them were supporting armed groups operating in the Lake Chad basin. <span class="story-credit">Reported by The Guardian.</span></p>
-  <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="global-story-3">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="global-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
     <span class="sr-only">Story four. </span>&#x27;Nothing imminent&#x27; planned against Iran, Trump says after reports he was weighing strikes.
   </h3>
   <p class="story-body">US President Donald Trump has said there was &quot;nothing imminent&quot; planned against Iran following reports he was considering renewed strikes against the country. When questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of &quot;misbehaving&quot;. On Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country&#x27;s armed forces were &quot; locked and loaded to confront any new aggression &quot;. <span class="story-credit">Reported by BBC News.</span></p>
-  <a class="story-ext" href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="global-story-4">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="global-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
     <span class="sr-only">Story five. </span>Israeli attacks in Gaza kill 14, including two children.
   </h3>
   <p class="story-body">According to medical sources, three people were killed. Medical sources also confirmed that Israeli soldiers shot and killed a Palestinian in the Jabalia refugee camp, in northern Gaza. The bodies of 10 people have been recovered overnight following Israeli attacks in Gaza City, including seven people from the same family killed in an Israeli attack shortly before the embattled Gaza Strip was due to ring in the New Year. Minutes before midnight, Israeli artillery shelling in the Tuffah neighbourhood of Gaza City killed seven people, including two children, Palestinian sources there reported on Friday. <span class="story-credit">Reported by Al Jazeera.</span></p>
-  <a class="story-ext" href="https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="global-story-5">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article>
   </div>
 </section>
@@ -635,35 +927,50 @@ a:focus-visible {
     <span class="sr-only">Story one. </span>Utility fees and fares climb as New Year rolls in.
   </h3>
   <p class="story-body">The public will have to dig deeper into their pockets with the arrival of the New Year as power tariffs, bus and ferry fares, and Housing Authority-managed car park charges rise. The city&#x27;s two energy giants, CLP Power and Hongkong Electric, are raising their tariffs by 1.8 percent and 7.9 percent year on year, respectively. The increases, which take effect on Friday, bring the per-unit average net tariff to 143.2 cents at CLP and 176.2 cents at HK Electric, though the latter utility&#x27;s fuel charge is actually 2.2 percent lower than last month&#x27;s. <span class="story-credit">Reported by RTHK News.</span></p>
-  <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883677-20270101.htm" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="hong-kong-story-1">Listen &#9656;</button>
+    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883677-20270101.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="hong-kong-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
     <span class="sr-only">Story two. </span>Hong Kong&#x27;s 2026 mean temperature of 24.8 degrees ties 2024 as warmest year on record.
   </h3>
   <p class="story-body">Hong Kong&#x27;s annual mean temperature reached 24.8 degrees Celsius (76.6 Fahrenheit) in 2026, tying 2024 as the city&#x27;s warmest year since records began in 1884. The Hong Kong Observatory said on Friday that the figure made 2026 one of the warmest years on record. According to the forecaster&#x27;s records, the city&#x27;s annual mean temperature first hit 24 degrees in 1998 and has soared above it eight times between 2015 and 2026. <span class="story-credit">Reported by South China Morning Post.</span></p>
-  <a class="story-ext" href="https://www.scmp.com/news/hong-kong/health-environment/article/3380074/hong-kongs-2026-mean-temperature-248-degrees-ties-2024-warmest-year-record" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="hong-kong-story-2">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/health-environment/article/3380074/hong-kongs-2026-mean-temperature-248-degrees-ties-2024-warmest-year-record" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="hong-kong-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
     <span class="sr-only">Story three. </span>Happy trails as New Year break begins for mainland.
   </h3>
   <p class="story-body">West Kowloon High-Speed Rail Station was packed with visitors on Friday morning as New Year&#x27;s Day marked the start of a three-day holiday on the mainland. A traveller from Jiangxi said she and a friend had booked a hotel room in Tsim Sha Tsui for around 2,000 Hong Kong dollars a night. They plan to visit Disneyland and go sightseeing in urban areas, and expect to spend about 8,000 Hong Kong dollars during their two-day stay. <span class="story-credit">Reported by RTHK News.</span></p>
-  <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883665-20270101.htm" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="hong-kong-story-3">Listen &#9656;</button>
+    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883665-20270101.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="hong-kong-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
     <span class="sr-only">Story four. </span>New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed.
   </h3>
   <p class="story-body">A Cathay Pacific flight from Taipei to Hong Kong was delayed by more than 10 hours on Friday due to a technical issue, frustrating passengers travelling for the New Year holiday. Flight CX407, operated by a Boeing 777-300, was scheduled to depart Taiwan Taoyuan International Airport at about 8 a.m. but was later rescheduled to 6.30 p.m. according to the flight status page on Cathay&#x27;s website. <span class="story-credit">Reported by South China Morning Post.</span></p>
-  <a class="story-ext" href="https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="hong-kong-story-4">Listen &#9656;</button>
+    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article><article class="story" id="hong-kong-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
     <span class="sr-only">Story five. </span>Xi says &#x27;historic&#x27; meeting with Trump, Putin positive for global stability.
   </h3>
   <p class="story-body">The &quot;historic&quot; trilateral summit in November between the leaders of China, the United States and Russia was positive for global stability and security, Chinese President Xi Jinping said Thursday. <span class="story-credit">Reported by Hong Kong Free Press.</span></p>
-  <a class="story-ext" href="https://hongkongfp.com/2027/01/01/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">Open original article &#8599;</a>
+  <div class="story-actions" aria-hidden="true">
+    <button class="story-listen" type="button" data-story-id="hong-kong-story-5">Listen &#9656;</button>
+    <a class="story-ext" href="https://hongkongfp.com/2027/01/01/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability/" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+  </div>
 </article>
   </div>
 </section>
@@ -679,7 +986,7 @@ a:focus-visible {
       <div class="source-group">
   <h3>United Kingdom</h3>
   <ol>
-    <li><span class="src-num">01</span><a href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer">Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">02</span><a href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer">Storm Eric ushers in UK new year with snow, ice and wind warnings</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">03</span><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer">Energy bills rise for millions as price cap jumps by 26 percent</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">04</span><a href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer">Lifelong smoking ban for under-18s starts in UK</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">05</span><a href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer">UK launches tariffs on high-carbon imports to level playing field for domestic firms</a> <span class="src-outlet">&mdash; The Guardian</span></li>
+    <li><span class="src-num">01</span><a href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer">Storm Eric ushers in UK new year with snow, ice and wind warnings</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">02</span><a href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer">Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">03</span><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer">Energy bills rise for millions as price cap jumps by 26 percent</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">04</span><a href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer">Lifelong smoking ban for under-18s starts in UK</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">05</span><a href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer">UK launches tariffs on high-carbon imports to level playing field for domestic firms</a> <span class="src-outlet">&mdash; The Guardian</span></li>
   </ol>
 </div>
 <div class="source-group">
@@ -700,5 +1007,556 @@ a:focus-visible {
       <p>Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
     </footer>
   </div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var synth = window.speechSynthesis;
+  var supportsSpeech = Boolean(synth && typeof window.SpeechSynthesisUtterance === "function");
+
+  var bar = document.getElementById("reader-controls");
+  var toggleBtn = document.getElementById("reader-toggle");
+  var toggleLabel = document.getElementById("reader-toggle-label");
+  var iconPlay = document.getElementById("reader-icon-play");
+  var iconPause = document.getElementById("reader-icon-pause");
+  var stopBtn = document.getElementById("reader-stop");
+  var prevBtn = document.getElementById("reader-prev");
+  var nextBtn = document.getElementById("reader-next");
+  var rateSelect = document.getElementById("reader-rate");
+  var voiceSelect = document.getElementById("reader-voice");
+  var statusEl = document.getElementById("reader-status");
+  var unsupportedEl = document.getElementById("reader-unsupported");
+
+  if (!bar || !toggleBtn) return;
+
+  if (!supportsSpeech) {
+    if (unsupportedEl) unsupportedEl.hidden = false;
+    toggleBtn.disabled = true;
+    if (rateSelect) rateSelect.disabled = true;
+    if (voiceSelect) voiceSelect.disabled = true;
+    return;
+  }
+
+  var state = {
+    segments: [],
+    currentIndex: -1,
+    speaking: false,
+    paused: false,
+    runId: 0,
+    keepAliveTimer: null,
+    voices: []
+  };
+
+  function cleanText(raw) {
+    return (raw || "").replace(/\s+/g, " ").trim();
+  }
+
+  function splitIntoChunks(text) {
+    var cleaned = cleanText(text);
+    if (!cleaned) return [];
+
+    // Protect common abbreviations before splitting on sentence boundaries
+    var protectedText = cleaned;
+    var abbrevs = ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "St.", "Gen.", "Rep.", "Sen.", "U.S.", "U.K.", "E.U.", "a.m.", "p.m.", "e.g.", "i.e.", "vs."];
+    for (var i = 0; i < abbrevs.length; i++) {
+      var ab = abbrevs[i];
+      protectedText = protectedText.split(ab).join(ab.replace(/\./g, "\u0000"));
+    }
+
+    var parts = protectedText.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [cleaned];
+    var chunks = [];
+    for (var j = 0; j < parts.length; j++) {
+      var piece = cleanText(parts[j].replace(/\u0000/g, "."));
+      if (!piece) continue;
+      // Keep chunks modest (~220 chars) to avoid Chromium's long-utterance cutoff
+      if (piece.length <= 240) {
+        chunks.push(piece);
+      } else {
+        var subParts = piece.split(/(?<=[,;:])\s+/);
+        var buf = "";
+        for (var k = 0; k < subParts.length; k++) {
+          var sub = subParts[k];
+          if (buf && (buf.length + sub.length + 1) > 220) {
+            chunks.push(cleanText(buf));
+            buf = sub;
+          } else {
+            buf = buf ? buf + " " + sub : sub;
+          }
+        }
+        if (buf) chunks.push(cleanText(buf));
+      }
+    }
+    return chunks;
+  }
+
+  function buildSegments() {
+    var segs = [];
+
+    var masthead = document.querySelector(".masthead");
+    if (masthead) {
+      var titleEl = masthead.querySelector(".masthead-title");
+      var leadEl = masthead.querySelector(".masthead-lead");
+      var introChunks = []
+        .concat(splitIntoChunks(titleEl ? titleEl.textContent : ""))
+        .concat(splitIntoChunks(leadEl ? leadEl.textContent : ""));
+      if (introChunks.length) {
+        segs.push({
+          id: "intro",
+          label: "Opening",
+          el: masthead,
+          chunks: introChunks,
+          isStory: false
+        });
+      }
+    }
+
+    var sections = document.querySelectorAll(".briefing-section");
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      var secHeading = sec.querySelector(".section-spoken-heading");
+      var kickerEl = sec.querySelector(".section-kicker");
+      var secName = cleanText(kickerEl ? kickerEl.textContent : "Section");
+      if (secHeading) {
+        segs.push({
+          id: sec.id + "-intro",
+          label: secName,
+          el: secHeading,
+          chunks: splitIntoChunks(secHeading.textContent),
+          isStory: false
+        });
+      }
+
+      var articles = sec.querySelectorAll("article.story");
+      for (var a = 0; a < articles.length; a++) {
+        var art = articles[a];
+        var h3 = art.querySelector(".story-headline");
+        var body = art.querySelector(".story-body");
+
+        // Read clean spoken headline without visual numeric badge ("01")
+        var headlineClone = h3 ? h3.cloneNode(true) : null;
+        if (headlineClone) {
+          var marker = headlineClone.querySelector(".story-marker");
+          if (marker && marker.parentNode) marker.parentNode.removeChild(marker);
+        }
+        var headlineText = headlineClone ? cleanText(headlineClone.textContent) : "";
+        var bodyText = body ? cleanText(body.textContent) : "";
+
+        var storyChunks = []
+          .concat(splitIntoChunks(headlineText))
+          .concat(splitIntoChunks(bodyText));
+
+        if (storyChunks.length) {
+          segs.push({
+            id: art.id,
+            label: secName + " · " + (a + 1) + " of " + articles.length,
+            el: art,
+            chunks: storyChunks,
+            isStory: true
+          });
+        }
+      }
+    }
+
+    var signOff = document.querySelector(".sign-off");
+    if (signOff) {
+      var signOffChunks = splitIntoChunks(signOff.textContent);
+      if (signOffChunks.length) {
+        segs.push({
+          id: "sign-off",
+          label: "Closing",
+          el: signOff,
+          chunks: signOffChunks,
+          isStory: false
+        });
+      }
+    }
+
+    state.segments = segs;
+  }
+
+  function scoreVoice(v) {
+    var lang = (v.lang || "").toLowerCase();
+    var name = (v.name || "").toLowerCase();
+    var score = 0;
+
+    if (lang === "en-gb") score += 40;
+    else if (lang.indexOf("en-gb") === 0 || lang.indexOf("en_gb") === 0) score += 38;
+    else if (lang === "en-hk") score += 30;
+    else if (lang === "en-us") score += 24;
+    else if (lang.indexOf("en") === 0) score += 18;
+    else return -1;
+
+    if (/natural|neural|online|enhanced|premium/.test(name)) score += 25;
+    if (/libby|sonia|ryan|oliver|serena|daniel|kate|martha/.test(name)) score += 14;
+    if (/google uk english/.test(name)) score += 12;
+    if (/microsoft/.test(name)) score += 6;
+    if (/compact|espeak|festival/.test(name)) score -= 10;
+    return score;
+  }
+
+  function populateVoices() {
+    if (!voiceSelect) return;
+    var all = synth.getVoices() || [];
+    var english = [];
+    for (var i = 0; i < all.length; i++) {
+      var sc = scoreVoice(all[i]);
+      if (sc >= 0) {
+        english.push({ voice: all[i], score: sc });
+      }
+    }
+    english.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.voice.name.localeCompare(b.voice.name);
+    });
+
+    // If a device exposes only non-English voices, keep all as fallback
+    var list = english.length ? english : all.map(function (v) { return { voice: v, score: 0 }; });
+    state.voices = list.map(function (x) { return x.voice; });
+
+    var prevSelected = "";
+    try {
+      prevSelected = localStorage.getItem("briefing-voice-name") || voiceSelect.value || "";
+    } catch (err) {
+      prevSelected = voiceSelect.value || "";
+    }
+
+    voiceSelect.innerHTML = "";
+    for (var j = 0; j < state.voices.length; j++) {
+      var v = state.voices[j];
+      var opt = document.createElement("option");
+      opt.value = v.name;
+      var shortLang = (v.lang || "").replace("_", "-");
+      var displayName = v.name.replace(/^Microsoft\s+/, "").replace(/\s+Online\s+\(Natural\)/, " (Natural)");
+      opt.textContent = shortLang ? displayName + " · " + shortLang : displayName;
+      voiceSelect.appendChild(opt);
+    }
+
+    if (prevSelected) {
+      for (var k = 0; k < state.voices.length; k++) {
+        if (state.voices[k].name === prevSelected) {
+          voiceSelect.value = prevSelected;
+          break;
+        }
+      }
+    }
+    if (!voiceSelect.value && state.voices.length) {
+      voiceSelect.value = state.voices[0].name;
+    }
+    voiceSelect.disabled = state.voices.length === 0;
+  }
+
+  function getSelectedVoice() {
+    if (!voiceSelect || !voiceSelect.value) return state.voices[0] || null;
+    for (var i = 0; i < state.voices.length; i++) {
+      if (state.voices[i].name === voiceSelect.value) return state.voices[i];
+    }
+    return state.voices[0] || null;
+  }
+
+  function getRate() {
+    var val = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+    return isFinite(val) && val >= 0.5 && val <= 2.0 ? val : 1.0;
+  }
+
+  function clearHighlight() {
+    var active = document.querySelectorAll(".is-reading");
+    for (var i = 0; i < active.length; i++) {
+      active[i].classList.remove("is-reading");
+    }
+    var activeStoryBtns = document.querySelectorAll(".story-listen.is-active");
+    for (var j = 0; j < activeStoryBtns.length; j++) {
+      activeStoryBtns[j].classList.remove("is-active");
+      activeStoryBtns[j].textContent = "Listen \u25b8";
+    }
+  }
+
+  function highlightSegment(seg) {
+    clearHighlight();
+    if (!seg || !seg.el) return;
+    seg.el.classList.add("is-reading");
+    if (seg.isStory) {
+      var storyBtn = seg.el.querySelector(".story-listen");
+      if (storyBtn) {
+        storyBtn.classList.add("is-active");
+        storyBtn.textContent = "Reading\u2026";
+      }
+    }
+    var rect = seg.el.getBoundingClientRect();
+    var viewH = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.top < 78 || rect.bottom > viewH - 40) {
+      try {
+        seg.el.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        seg.el.scrollIntoView();
+      }
+    }
+  }
+
+  function updateUI() {
+    var active = state.speaking || state.paused;
+    bar.classList.toggle("is-active", active);
+    stopBtn.disabled = !active;
+    prevBtn.disabled = !active;
+    nextBtn.disabled = !active;
+
+    if (state.speaking && !state.paused) {
+      toggleLabel.textContent = "Pause";
+      toggleBtn.setAttribute("aria-pressed", "true");
+      toggleBtn.setAttribute("aria-label", "Pause reading aloud");
+      if (iconPlay) iconPlay.hidden = true;
+      if (iconPause) iconPause.hidden = false;
+    } else if (state.paused) {
+      toggleLabel.textContent = "Resume";
+      toggleBtn.setAttribute("aria-pressed", "false");
+      toggleBtn.setAttribute("aria-label", "Resume reading aloud");
+      if (iconPlay) iconPlay.hidden = false;
+      if (iconPause) iconPause.hidden = true;
+    } else {
+      toggleLabel.textContent = "Read aloud";
+      toggleBtn.setAttribute("aria-pressed", "false");
+      toggleBtn.setAttribute("aria-label", "Read this news briefing aloud");
+      if (iconPlay) iconPlay.hidden = false;
+      if (iconPause) iconPause.hidden = true;
+    }
+
+    if (!statusEl) return;
+    if (active && state.segments[state.currentIndex]) {
+      var prefix = state.paused ? "Paused · " : "Reading · ";
+      statusEl.textContent = prefix + state.segments[state.currentIndex].label;
+    } else {
+      var totalStories = state.segments.filter(function (s) { return s.isStory; }).length;
+      statusEl.textContent = "Ready · " + totalStories + " stories";
+    }
+  }
+
+  function stopKeepAlive() {
+    if (state.keepAliveTimer) {
+      clearInterval(state.keepAliveTimer);
+      state.keepAliveTimer = null;
+    }
+  }
+
+  function startKeepAlive() {
+    stopKeepAlive();
+    // Workaround for Chromium pausing speechSynthesis after ~15s on some platforms
+    state.keepAliveTimer = setInterval(function () {
+      if (state.speaking && !state.paused && synth.speaking && !synth.paused) {
+        synth.pause();
+        synth.resume();
+      }
+    }, 10000);
+  }
+
+  function stopAll(keepStatus) {
+    state.runId += 1;
+    stopKeepAlive();
+    try {
+      synth.cancel();
+    } catch (err) {
+      // ignore cancellation quirks
+    }
+    state.speaking = false;
+    state.paused = false;
+    state.currentIndex = -1;
+    clearHighlight();
+    updateUI();
+    if (keepStatus && statusEl) {
+      statusEl.textContent = keepStatus;
+    }
+  }
+
+  function speakSegmentChunk(segIdx, chunkIdx, runId) {
+    if (runId !== state.runId) return;
+    if (segIdx >= state.segments.length) {
+      stopAll("Finished reading briefing");
+      return;
+    }
+
+    var seg = state.segments[segIdx];
+    if (chunkIdx >= seg.chunks.length) {
+      // Small natural pause between stories/sections
+      setTimeout(function () {
+        if (runId !== state.runId) return;
+        speakSegmentChunk(segIdx + 1, 0, runId);
+      }, seg.isStory ? 380 : 220);
+      return;
+    }
+
+    if (chunkIdx === 0) {
+      state.currentIndex = segIdx;
+      highlightSegment(seg);
+      updateUI();
+    }
+
+    var utt = new SpeechSynthesisUtterance(seg.chunks[chunkIdx]);
+    var chosenVoice = getSelectedVoice();
+    if (chosenVoice) {
+      utt.voice = chosenVoice;
+      utt.lang = chosenVoice.lang || "en-GB";
+    } else {
+      utt.lang = "en-GB";
+    }
+    utt.rate = getRate();
+    utt.pitch = 1.0;
+
+    utt.onend = function () {
+      if (runId !== state.runId) return;
+      speakSegmentChunk(segIdx, chunkIdx + 1, runId);
+    };
+
+    utt.onerror = function (ev) {
+      if (runId !== state.runId) return;
+      if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+      // Skip problematic chunk cleanly instead of stalling the briefing
+      speakSegmentChunk(segIdx, chunkIdx + 1, runId);
+    };
+
+    synth.speak(utt);
+  }
+
+  function startFrom(segIndex) {
+    if (!state.segments.length) buildSegments();
+    if (!state.segments.length) return;
+    var clamped = Math.max(0, Math.min(segIndex, state.segments.length - 1));
+    stopAll();
+    state.runId += 1;
+    var runId = state.runId;
+    state.speaking = true;
+    state.paused = false;
+    state.currentIndex = clamped;
+    updateUI();
+    startKeepAlive();
+    speakSegmentChunk(clamped, 0, runId);
+  }
+
+  function findSegmentIndexById(id) {
+    for (var i = 0; i < state.segments.length; i++) {
+      if (state.segments[i].id === id) return i;
+    }
+    return 0;
+  }
+
+  function findAdjacentStory(dir) {
+    if (!state.segments.length) return -1;
+    var i = state.currentIndex + dir;
+    while (i >= 0 && i < state.segments.length) {
+      if (state.segments[i].isStory) return i;
+      i += dir;
+    }
+    return dir > 0 ? state.segments.length - 1 : 0;
+  }
+
+  // Restore saved playback rate preference
+  try {
+    var savedRate = localStorage.getItem("briefing-rate");
+    if (savedRate && rateSelect) {
+      var hasOpt = false;
+      for (var r = 0; r < rateSelect.options.length; r++) {
+        if (rateSelect.options[r].value === savedRate) hasOpt = true;
+      }
+      if (hasOpt) rateSelect.value = savedRate;
+    }
+  } catch (err) {
+    // ignore storage errors
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    if (state.speaking && !state.paused) {
+      try {
+        synth.pause();
+        state.paused = true;
+        updateUI();
+      } catch (err) {
+        stopAll();
+      }
+    } else if (state.paused) {
+      try {
+        synth.resume();
+        state.paused = false;
+        updateUI();
+      } catch (err) {
+        startFrom(Math.max(0, state.currentIndex));
+      }
+    } else {
+      startFrom(0);
+    }
+  });
+
+  stopBtn.addEventListener("click", function () {
+    stopAll();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.currentIndex < 0) return;
+    var target = findAdjacentStory(-1);
+    if (target >= 0) startFrom(target);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.currentIndex < 0) return;
+    var target = findAdjacentStory(1);
+    if (target >= 0) startFrom(target);
+  });
+
+  if (rateSelect) {
+    rateSelect.addEventListener("change", function () {
+      try {
+        localStorage.setItem("briefing-rate", rateSelect.value);
+      } catch (err) {
+        // ignore storage errors
+      }
+      if (state.speaking) {
+        var idx = Math.max(0, state.currentIndex);
+        startFrom(idx);
+      }
+    });
+  }
+
+  if (voiceSelect) {
+    voiceSelect.addEventListener("change", function () {
+      try {
+        localStorage.setItem("briefing-voice-name", voiceSelect.value);
+      } catch (err) {
+        // ignore storage errors
+      }
+      if (state.speaking) {
+        var idx = Math.max(0, state.currentIndex);
+        startFrom(idx);
+      }
+    });
+  }
+
+  // Per-story quick-listen buttons
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".story-listen") : null;
+    if (!btn) return;
+    var storyId = btn.getAttribute("data-story-id");
+    if (!storyId) return;
+    if (!state.segments.length) buildSegments();
+    var idx = findSegmentIndexById(storyId);
+    if (state.speaking && !state.paused && state.currentIndex === idx) {
+      stopAll();
+    } else {
+      startFrom(idx);
+    }
+  });
+
+  // Cancel cleanly when leaving the page
+  window.addEventListener("beforeunload", function () { stopAll(); });
+  window.addEventListener("pagehide", function () { stopAll(); });
+
+  // Initialize
+  buildSegments();
+  populateVoices();
+  if (typeof synth.addEventListener === "function") {
+    synth.addEventListener("voiceschanged", populateVoices);
+  } else {
+    synth.onvoiceschanged = populateVoices;
+  }
+  updateUI();
+})();
+
+  </script>
 </body>
 </html>

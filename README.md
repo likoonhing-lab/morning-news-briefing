@@ -2,10 +2,11 @@
 
 A calm, warm-broadsheet morning news webpage built automatically every day at **05:00 UK time (`Europe/London`)** via GitHub Actions and published on GitHub Pages.
 
-Designed specifically for **Microsoft Edge Read Aloud** (`Ctrl + Shift + U`):
+Designed to be listened to in **any browser** using the built-in **Read aloud** button (Web Speech API), while staying cleanly formatted for **Microsoft Edge Read Aloud** (`Ctrl + Shift + U`):
 
 - **15 stories every morning**: Top 5 UK, Top 5 Global, and Top 5 Hong Kong
-- **Radio-bulletin pacing**: ~60–90 words per story (~8 minutes listening)
+- **Built-in Read aloud player**: Play/pause/resume, previous/next story, stop, reading speed (`0.9×`–`1.5×`), voice selector, gentle live highlight, and per-story **Listen** buttons
+- **Radio-bulletin pacing**: ~60–90 words per story (~8–9 minutes listening)
 - **Clean spoken structure**: Natural welcome, section transitions, spoken outlet credit (*"Reported by BBC News."*), and closing sign-off
 - **TTS-friendly text cleanup**: Strips raw URLs, photo credits, tracking params, and expands currencies (`£2.5bn` → `2.5 billion pounds`, `HK$5m` → `5 million Hong Kong dollars`), percentages, and common abbreviations
 - **Zero API keys, free forever**: Pure Python standard library (`scripts/build_briefing.py`)

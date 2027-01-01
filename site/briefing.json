@@ -2,10 +2,10 @@
   "title": "Morning News Briefing",
   "edition_label": "Morning Edition · 01 January 2027",
   "date_spoken": "Friday, 1 January 2027",
-  "generated_at_iso": "2027-01-01T10:25:22.801498+00:00",
-  "updated_time_label": "Updated 10:25 GMT",
+  "generated_at_iso": "2027-01-01T10:34:22.758311+00:00",
+  "updated_time_label": "Updated 10:34 GMT",
   "total_stories": 15,
-  "total_words": 1400,
+  "total_words": 1401,
   "estimated_minutes": 9,
   "sections": [
     {
@@ -15,6 +15,15 @@
       "spoken_intro": "First, your top five stories from the United Kingdom.",
       "stories": [
         {
+          "title": "Storm Eric ushers in UK new year with snow, ice and wind warnings",
+          "spoken_title": "Storm Eric ushers in UK new year with snow, ice and wind warnings.",
+          "summary": "Snow expected in parts of Wales, Midlands and southern England after man dies in Cairngorms 'small avalanche'. Storm Eric will bring heavy rain, strong winds and snow in England and Wales on New Year's Day, while climbers in the Scottish Highlands have been urged to take extra care after the death of a mountaineer in the Cairngorms. Weather warnings remain in place across large parts of the UK on Friday.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+          "published_at": "2027-01-01T10:18:09+00:00",
+          "word_count": 83
+        },
+        {
           "title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out",
           "spoken_title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out.",
           "summary": "Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired. A subsidiary of the UK's largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, \"unlawfully\" collected direct debits from thousands of pet owners, legal filings set out. Independent Vetcare Limited (IVL), which is part owned by the Swiss conglomerate Nestlé and operates about 900 UK practices employing about 8,000 vets and veterinary nurses, is locked in a long-running dispute with Clifford and Jacqueline Lay, a husband and wife team who set up a payment processing startup acquired by the vet group in 2020.",
@@ -22,15 +31,6 @@
           "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
           "published_at": "2027-01-01T09:00:15+00:00",
           "word_count": 120
-        },
-        {
-          "title": "Storm Eric ushers in UK new year with snow, ice and wind warnings",
-          "spoken_title": "Storm Eric ushers in UK new year with snow, ice and wind warnings.",
-          "summary": "Snow expected in parts of Wales, Midlands and southern England, with ice warnings covering much of Scotland. Weather warnings are in place across parts of the UK as Storm Eric is forecast to bring heavy rain, strong winds and snow on New Year's Day. The Met Office said a low-pressure system meant snow was expected in parts of Wales, the southern Midlands and central southern England early on Friday.",
-          "source": "The Guardian",
-          "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
-          "published_at": "2027-01-01T08:45:36+00:00",
-          "word_count": 82
         },
         {
           "title": "Energy bills rise for millions as price cap jumps by 26 percent",
