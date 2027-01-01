@@ -289,24 +289,33 @@
     prevBtn.disabled = !active;
     nextBtn.disabled = !active;
 
+    function setSvgVisible(el, visible) {
+      if (!el) return;
+      if (visible) {
+        el.removeAttribute("hidden");
+      } else {
+        el.setAttribute("hidden", "");
+      }
+    }
+
     if (state.speaking && !state.paused) {
       toggleLabel.textContent = "Pause";
       toggleBtn.setAttribute("aria-pressed", "true");
       toggleBtn.setAttribute("aria-label", "Pause reading aloud");
-      if (iconPlay) iconPlay.hidden = true;
-      if (iconPause) iconPause.hidden = false;
+      setSvgVisible(iconPlay, false);
+      setSvgVisible(iconPause, true);
     } else if (state.paused) {
       toggleLabel.textContent = "Resume";
       toggleBtn.setAttribute("aria-pressed", "false");
       toggleBtn.setAttribute("aria-label", "Resume reading aloud");
-      if (iconPlay) iconPlay.hidden = false;
-      if (iconPause) iconPause.hidden = true;
+      setSvgVisible(iconPlay, true);
+      setSvgVisible(iconPause, false);
     } else {
       toggleLabel.textContent = "Read aloud";
       toggleBtn.setAttribute("aria-pressed", "false");
       toggleBtn.setAttribute("aria-label", "Read this news briefing aloud");
-      if (iconPlay) iconPlay.hidden = false;
-      if (iconPause) iconPause.hidden = true;
+      setSvgVisible(iconPlay, true);
+      setSvgVisible(iconPause, false);
     }
 
     if (!statusEl) return;
