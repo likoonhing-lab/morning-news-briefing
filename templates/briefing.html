@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <style>
+{{INLINE_CSS}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#morning-briefing">Skip to news briefing</a>
+
+  <div class="page-shell">
+    <nav class="edition-nav" aria-label="Section navigation">
+      <span class="nav-brand">Morning Briefing</span>
+      <div class="nav-links">
+        {{NAV_LINKS}}
+        <a href="#sources">Sources</a>
+      </div>
+    </nav>
+
+    <div class="edition-meta" aria-hidden="true">
+      <span>{{EDITION_LABEL}} &middot; {{UPDATED_TIME_LABEL}}</span>
+      <span class="edge-tip">Edge Read Aloud: press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
+    </div>
+
+    <main id="morning-briefing" class="briefing">
+      <header class="masthead">
+        <h1 class="masthead-title">Good morning. Here is your news briefing for {{DATE_SPOKEN}}.</h1>
+        <p class="masthead-lead">Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about {{LISTEN_MINUTES}} minutes.</p>
+        <div class="edition-stats" aria-hidden="true">
+          <span>{{TOTAL_STORIES}} stories</span>
+          <span>About {{LISTEN_MINUTES}} min listen</span>
+          <span>Updated daily at 05:00 UK time</span>
+        </div>
+      </header>
+
+      {{SECTIONS_HTML}}
+
+      <div class="sign-off">
+        <p>{{SIGN_OFF}}</p>
+      </div>
+    </main>
+
+    <aside id="sources" class="sources-directory" aria-label="Original article links">
+      <h2>Sources &amp; Original Articles</h2>
+      <p class="sources-note">All reporting links from today's edition are collected here so your listening session stays uninterrupted.</p>
+      {{SOURCES_HTML}}
+    </aside>
+
+    <footer class="site-footer">
+      <p>Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+{
+  "title": "Morning News Briefing",
+  "edition_label": "Morning Edition · 01 January 2027",
+  "date_spoken": "Friday, 1 January 2027",
+  "generated_at_iso": "2027-01-01T10:25:22.801498+00:00",
+  "updated_time_label": "Updated 10:25 GMT",
+  "total_stories": 15,
+  "total_words": 1400,
+  "estimated_minutes": 9,
+  "sections": [
+    {
+      "id": "uk",
+      "short_label": "UK",
+      "heading": "United Kingdom",
+      "spoken_intro": "First, your top five stories from the United Kingdom.",
+      "stories": [
+        {
+          "title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out",
+          "spoken_title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out.",
+          "summary": "Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired. A subsidiary of the UK's largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, \"unlawfully\" collected direct debits from thousands of pet owners, legal filings set out. Independent Vetcare Limited (IVL), which is part owned by the Swiss conglomerate Nestlé and operates about 900 UK practices employing about 8,000 vets and veterinary nurses, is locked in a long-running dispute with Clifford and Jacqueline Lay, a husband and wife team who set up a payment processing startup acquired by the vet group in 2020.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
+          "published_at": "2027-01-01T09:00:15+00:00",
+          "word_count": 120
+        },
+        {
+          "title": "Storm Eric ushers in UK new year with snow, ice and wind warnings",
+          "spoken_title": "Storm Eric ushers in UK new year with snow, ice and wind warnings.",
+          "summary": "Snow expected in parts of Wales, Midlands and southern England, with ice warnings covering much of Scotland. Weather warnings are in place across parts of the UK as Storm Eric is forecast to bring heavy rain, strong winds and snow on New Year's Day. The Met Office said a low-pressure system meant snow was expected in parts of Wales, the southern Midlands and central southern England early on Friday.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+          "published_at": "2027-01-01T08:45:36+00:00",
+          "word_count": 82
+        },
+        {
+          "title": "Energy bills rise for millions as price cap jumps by 26 percent",
+          "spoken_title": "Energy bills rise for millions as price cap jumps by 26 percent.",
+          "summary": "Regulator Ofgem's new price cap has now taken effect, pushing up the cost of domestic energy by 26 percent for those on variable tariffs in England, Scotland and Wales. The rising costs, which come as temperatures dip, reflect the higher price of wholesale gas, caused primarily by the impact of the Iran war. The government will start making one-off 100 pounds payments to more than 20 million households from Monday but charities say debt and illness could rise.",
+          "source": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+          "published_at": "2027-01-01T09:24:42+00:00",
+          "word_count": 90
+        },
+        {
+          "title": "Lifelong smoking ban for under-18s starts in UK",
+          "spoken_title": "Lifelong smoking ban for under-18s starts in UK.",
+          "summary": "A new law banning the sale of cigarettes and tobacco to anyone born on or after 1 January 2009 has come into force in the UK. The law means children who turn 18 from Friday onwards will never be able to buy cigarettes or tobacco legally, as part of government plans to create a smoke-free generation. The ban will protect future generations by preventing hundreds of thousands of strokes, lung cancers and smoking-linked deaths by the end of the century, and reduce pressure on the health service, the government says.",
+          "source": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo",
+          "published_at": "2027-01-01T00:03:29+00:00",
+          "word_count": 98
+        },
+        {
+          "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "spoken_title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms.",
+          "summary": "Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel. High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate. However, some experts have warned that developing countries could be placed at a disadvantage by the UK's new system of green tariffs and say it should be adjusted.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+          "published_at": "2027-01-01T08:00:13+00:00",
+          "word_count": 75
+        }
+      ]
+    },
+    {
+      "id": "global",
+      "short_label": "Global",
+      "heading": "Global News",
+      "spoken_intro": "Turning now to global news. Here are the top five international stories.",
+      "stories": [
+        {
+          "title": "After 30 years, is the ANC's domination of South African politics fading?",
+          "spoken_title": "After 30 years, is the ANC's domination of South African politics fading?",
+          "summary": "Failure to improve people's lives and persistent corruption allegations cost the party dearly in recent elections. As the dust settled on November's local elections, South Africans faced a familiar sight: the once mighty African National Congress in decline. As the party prepares to choose a new leader next year, the former liberation movement has so far been unable to make the changes needed to turn its fortunes around. Voters across the country were fed up with the dire state of their municipalities, from water and power cuts to potholes and uncollected rubbish.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+          "published_at": "2026-12-31T06:00:44+00:00",
+          "word_count": 104
+        },
+        {
+          "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
+          "spoken_title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village.",
+          "summary": "Rescue operations have entered their second day after a massive avalanche hit a remote village in Indian-administered Kashmir, leaving more than 40 people dead and dozens missing, local officials said. The death toll is expected to go up - a federal minister earlier put the number at 65, saying bad weather conditions were impeding the recovery of bodies. The avalanche buried homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir.",
+          "source": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw0778394981o",
+          "published_at": "2027-01-01T10:06:43+00:00",
+          "word_count": 99
+        },
+        {
+          "title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
+          "spoken_title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order.",
+          "summary": "Ruling junta's 'unlawful' order could leave Mahamid nomads stateless, say rights groups. Tens of thousands of Arab nomads have fled Niger ahead of a 31 December deadline for them to leave the country over alleged support for jihadists. The interior minister, Gen Mohamed Toumba, announced the expulsion of the Mahamid Arabs in April, alleging that some of them were supporting armed groups operating in the Lake Chad basin.",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+          "published_at": "2026-12-31T05:00:42+00:00",
+          "word_count": 81
+        },
+        {
+          "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+          "spoken_title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes.",
+          "summary": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country. When questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of \"misbehaving\". On Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country's armed forces were \" locked and loaded to confront any new aggression \".",
+          "source": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
+          "published_at": "2027-01-01T06:13:43+00:00",
+          "word_count": 80
+        },
+        {
+          "title": "Israeli attacks in Gaza kill 14, including two children",
+          "spoken_title": "Israeli attacks in Gaza kill 14, including two children.",
+          "summary": "According to medical sources, three people were killed. Medical sources also confirmed that Israeli soldiers shot and killed a Palestinian in the Jabalia refugee camp, in northern Gaza. The bodies of 10 people have been recovered overnight following Israeli attacks in Gaza City, including seven people from the same family killed in an Israeli attack shortly before the embattled Gaza Strip was due to ring in the New Year. Minutes before midnight, Israeli artillery shelling in the Tuffah neighbourhood of Gaza City killed seven people, including two children, Palestinian sources there reported on Friday.",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+          "published_at": "2027-01-01T08:36:29+00:00",
+          "word_count": 103
+        }
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "short_label": "Hong Kong",
+      "heading": "Hong Kong",
+      "spoken_intro": "Finally, your top five stories from Hong Kong.",
+      "stories": [
+        {
+          "title": "Utility fees and fares climb as New Year rolls in",
+          "spoken_title": "Utility fees and fares climb as New Year rolls in.",
+          "summary": "The public will have to dig deeper into their pockets with the arrival of the New Year as power tariffs, bus and ferry fares, and Housing Authority-managed car park charges rise. The city's two energy giants, CLP Power and Hongkong Electric, are raising their tariffs by 1.8 percent and 7.9 percent year on year, respectively. The increases, which take effect on Friday, bring the per-unit average net tariff to 143.2 cents at CLP and 176.2 cents at HK Electric, though the latter utility's fuel charge is actually 2.2 percent lower than last month's.",
+          "source": "RTHK News",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1883677-20270101.htm",
+          "published_at": "2027-01-01T09:23:42+00:00",
+          "word_count": 103
+        },
+        {
+          "title": "Hong Kong's 2026 mean temperature of 24.8 degrees ties 2024 as warmest year on record",
+          "spoken_title": "Hong Kong's 2026 mean temperature of 24.8 degrees ties 2024 as warmest year on record.",
+          "summary": "Hong Kong's annual mean temperature reached 24.8 degrees Celsius (76.6 Fahrenheit) in 2026, tying 2024 as the city's warmest year since records began in 1884. The Hong Kong Observatory said on Friday that the figure made 2026 one of the warmest years on record. According to the forecaster's records, the city's annual mean temperature first hit 24 degrees in 1998 and has soared above it eight times between 2015 and 2026.",
+          "source": "South China Morning Post",
+          "url": "https://www.scmp.com/news/hong-kong/health-environment/article/3380074/hong-kongs-2026-mean-temperature-248-degrees-ties-2024-warmest-year-record",
+          "published_at": "2027-01-01T10:23:56+00:00",
+          "word_count": 86
+        },
+        {
+          "title": "Happy trails as New Year break begins for mainland",
+          "spoken_title": "Happy trails as New Year break begins for mainland.",
+          "summary": "West Kowloon High-Speed Rail Station was packed with visitors on Friday morning as New Year's Day marked the start of a three-day holiday on the mainland. A traveller from Jiangxi said she and a friend had booked a hotel room in Tsim Sha Tsui for around 2,000 Hong Kong dollars a night. They plan to visit Disneyland and go sightseeing in urban areas, and expect to spend about 8,000 Hong Kong dollars during their two-day stay.",
+          "source": "RTHK News",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1883665-20270101.htm",
+          "published_at": "2027-01-01T08:06:01+00:00",
+          "word_count": 85
+        },
+        {
+          "title": "New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed",
+          "spoken_title": "New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed.",
+          "summary": "A Cathay Pacific flight from Taipei to Hong Kong was delayed by more than 10 hours on Friday due to a technical issue, frustrating passengers travelling for the New Year holiday. Flight CX407, operated by a Boeing 777-300, was scheduled to depart Taiwan Taoyuan International Airport at about 8 a.m. but was later rescheduled to 6.30 p.m. according to the flight status page on Cathay's website.",
+          "source": "South China Morning Post",
+          "url": "https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed",
+          "published_at": "2027-01-01T10:02:43+00:00",
+          "word_count": 80
+        },
+        {
+          "title": "Xi says 'historic' meeting with Trump, Putin positive for global stability",
+          "spoken_title": "Xi says 'historic' meeting with Trump, Putin positive for global stability.",
+          "summary": "The \"historic\" trilateral summit in November between the leaders of China, the United States and Russia was positive for global stability and security, Chinese President Xi Jinping said Thursday.",
+          "source": "Hong Kong Free Press",
+          "url": "https://hongkongfp.com/2027/01/01/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability/",
+          "published_at": "2027-01-01T03:44:38+00:00",
+          "word_count": 40
+        }
+      ]
+    }
+  ],
+  "sign_off": "That concludes your morning news briefing for Friday, 1 January 2027. All original reporting links are listed below for further reading. Wishing you a calm and productive day."
+}

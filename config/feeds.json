@@ -1,0 +1,88 @@
+{
+  "title": "Morning News Briefing",
+  "timezone": "Europe/London",
+  "target_hour_local": 5,
+  "stories_per_section": 5,
+  "target_words_min": 55,
+  "target_words_max": 95,
+  "sections": [
+    {
+      "id": "uk",
+      "short_label": "UK",
+      "heading": "United Kingdom",
+      "spoken_intro": "First, your top five stories from the United Kingdom.",
+      "feeds": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/rss",
+          "enrich_article": false,
+          "priority": 1
+        },
+        {
+          "name": "BBC News",
+          "url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+          "enrich_article": true,
+          "priority": 1
+        },
+        {
+          "name": "Sky News",
+          "url": "https://feeds.skynews.com/feeds/rss/uk.xml",
+          "enrich_article": false,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "id": "global",
+      "short_label": "Global",
+      "heading": "Global News",
+      "spoken_intro": "Turning now to global news. Here are the top five international stories.",
+      "feeds": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/rss",
+          "enrich_article": false,
+          "priority": 1
+        },
+        {
+          "name": "BBC News",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "enrich_article": true,
+          "priority": 1
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml",
+          "enrich_article": true,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "short_label": "Hong Kong",
+      "heading": "Hong Kong",
+      "spoken_intro": "Finally, your top five stories from Hong Kong.",
+      "feeds": [
+        {
+          "name": "RTHK News",
+          "url": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
+          "enrich_article": false,
+          "priority": 1
+        },
+        {
+          "name": "South China Morning Post",
+          "url": "https://www.scmp.com/rss/2/feed",
+          "enrich_article": false,
+          "priority": 1
+        },
+        {
+          "name": "Hong Kong Free Press",
+          "url": "https://hongkongfp.com/feed/",
+          "enrich_article": true,
+          "priority": 2
+        }
+      ]
+    }
+  ]
+}
