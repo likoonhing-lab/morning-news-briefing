@@ -41,6 +41,82 @@ ORDINAL_WORDS = [
     "six", "seven", "eight", "nine", "ten",
 ]
 
+ORDINAL_WORDS_YUE = [
+    "一", "二", "三", "四", "五",
+    "六", "七", "八", "九", "十",
+]
+
+WEEKDAYS_YUE = {
+    0: "星期一",
+    1: "星期二",
+    2: "星期三",
+    3: "星期四",
+    4: "星期五",
+    5: "星期六",
+    6: "星期日",
+}
+
+OUTLET_NAMES_YUE = {
+    "The Guardian": "衛報",
+    "BBC News": "BBC新聞",
+    "Sky News": "天空新聞",
+    "Al Jazeera": "半島電視台",
+    "RTHK News": "香港電台",
+    "South China Morning Post": "南華早報",
+    "Hong Kong Free Press": "香港自由新聞",
+}
+
+SECTION_COPY_YUE = {
+    "uk": {
+        "short_label": "英國",
+        "heading": "英國新聞",
+        "spoken_intro": "首先，為你報道五則英國重點新聞。",
+    },
+    "global": {
+        "short_label": "全球",
+        "heading": "全球新聞",
+        "spoken_intro": "跟住係國際新聞，以下係五則全球重點消息。",
+    },
+    "hong-kong": {
+        "short_label": "香港",
+        "heading": "香港新聞",
+        "spoken_intro": "最後，為你報道五則香港本地新聞。",
+    },
+}
+
+HK_CANTONESE_FIXES = [
+    ("川普", "特朗普"),
+    ("歐巴馬", "奧巴馬"),
+    ("拜登", "拜登"),
+    ("紐西蘭", "新西蘭"),
+    ("雪梨", "悉尼"),
+    ("義大利", "意大利"),
+    ("沙烏地阿拉伯", "沙特阿拉伯"),
+    ("報導", "報道"),
+    ("軟體", "軟件"),
+    ("網路", "網絡"),
+    ("計程車", "的士"),
+    ("公車", "巴士"),
+    ("週一", "星期一"),
+    ("週二", "星期二"),
+    ("週三", "星期三"),
+    ("週四", "星期四"),
+    ("週五", "星期五"),
+    ("週六", "星期六"),
+    ("週日", "星期日"),
+    ("週天", "星期日"),
+    ("周一", "星期一"),
+    ("周二", "星期二"),
+    ("周三", "星期三"),
+    ("周四", "星期四"),
+    ("周五", "星期五"),
+    ("周六", "星期六"),
+    ("周日", "星期日"),
+    ("第 10 號", "唐寧街十號"),
+    ("第10號", "唐寧街十號"),
+    ("。", "。"),
+]
+
 SKIP_URL_PATTERNS = re.compile(
     r"(/video/|/videos/|/podcasts?/|/live/|/gallery/|/pictures/|"
     r"/in-pictures|/audio/|/crossword|/quizzes?/|/newsletters?/|"
@@ -656,6 +732,88 @@ def format_ordinal_date(d: dt.datetime) -> str:
     return f"{d.strftime('%A')}, {d.day} {d.strftime('%B %Y')}"
 
 
+def format_cantonese_date(d: dt.datetime) -> str:
+    weekday = WEEKDAYS_YUE.get(d.weekday(), "")
+    return f"{d.year}年{d.month}月{d.day}日，{weekday}"
+
+
+def polish_cantonese(text: str, is_title: bool = False) -> str:
+    if not text:
+        return ""
+    t = text.strip()
+    for src, dst in HK_CANTONESE_FIXES:
+        t = t.replace(src, dst)
+    # Remove stray spaces around % and CJK punctuation for natural Cantonese TTS
+    t = re.sub(r"(\d+(?:\.\d+)?)\s*%", r"\1%", t)
+    t = re.sub(r"\s*([，。！？；：、])\s*", r"\1", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    if t and t[-1] not in "。！？.!?":
+        t += "。"
+    return t
+
+
+def translate_batch_to_cantonese(texts: list[str]) -> list[str]:
+    """Batch-translate English strings to natural Hong Kong Cantonese via clients5 multi-q."""
+    if not texts:
+        return []
+    qs = "&".join("q=" + urllib.parse.quote(t) for t in texts)
+    for target_lang in ("yue", "zh-HK"):
+        try:
+            url = f"https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl={target_lang}&{qs}"
+            raw = fetch_bytes(url, timeout=15).decode("utf-8")
+            data = json.loads(raw)
+            if isinstance(data, list) and len(data) == len(texts):
+                out = []
+                for item in data:
+                    if isinstance(item, list):
+                        out.append(str(item[0] if item else ""))
+                    else:
+                        out.append(str(item))
+                return out
+        except Exception as exc:
+            print(f"[warn] Batch Cantonese translation ({target_lang}) failed: {exc}", file=sys.stderr)
+    return [""] * len(texts)
+
+
+def fetch_zh_fallback_stories(sec_id: str, count: int) -> list[dict[str, str]]:
+    """Fallback to official RTHK / BBC Traditional Chinese RSS feeds if translation is unavailable."""
+    feeds_by_sec = {
+        "hong-kong": [("香港電台", "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml")],
+        "global": [
+            ("香港電台", "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml"),
+            ("BBC新聞", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml"),
+        ],
+        "uk": [
+            ("BBC新聞", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml"),
+            ("香港電台", "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml"),
+        ],
+    }
+    collected: list[dict[str, str]] = []
+    for source_zh, url in feeds_by_sec.get(sec_id, []):
+        try:
+            root = ET.fromstring(fetch_bytes(url, timeout=12))
+            for item in root.findall(".//item"):
+                t = polish_cantonese(strip_html(item.findtext("title") or ""), is_title=True)
+                d = polish_cantonese(strip_html(item.findtext("description") or ""), is_title=False)
+                if len(t) < 6 or len(d) < 20:
+                    continue
+                # Trim cleanly to ~160-220 Chinese characters (~45s radio bulletin)
+                sents = re.split(r"(?<=[。！？])", d)
+                trimmed = ""
+                for s in sents:
+                    if not s.strip():
+                        continue
+                    if trimmed and len(trimmed) + len(s) > 200:
+                        break
+                    trimmed += s
+                collected.append({"title_yue": t, "summary_yue": polish_cantonese(trimmed or d[:200]), "source_yue": source_zh})
+                if len(collected) >= count:
+                    return collected
+        except Exception as exc:
+            print(f"[warn] ZH fallback feed failed ({url}): {exc}", file=sys.stderr)
+    return collected
+
+
 def estimate_minutes(total_words: int, wpm: int = 155) -> int:
     return max(1, round(total_words / wpm))
 
@@ -669,22 +827,131 @@ def render_html(briefing: dict[str, Any]) -> str:
     section_blocks = []
     source_groups = []
 
+    i18n_payload: dict[str, Any] = {
+        "en": {
+            "html_lang": "en-GB",
+            "page_title": f"{briefing['title']} — {briefing['date_spoken']}",
+            "nav_brand": "Morning Briefing",
+            "nav_sources": "Sources",
+            "edition_meta": f"{briefing['edition_label']} · {briefing['updated_time_label']}",
+            "edge_tip": "Edge shortcut:",
+            "masthead_title": f"Good morning. Here is your news briefing for {briefing['date_spoken']}.",
+            "masthead_lead": (
+                "Today's edition brings you the top five stories from the United Kingdom, "
+                "the top five global stories, and the top five stories from Hong Kong. "
+                f"Listening time is about {briefing['estimated_minutes']} minutes."
+            ),
+            "stat_stories": f"{briefing['total_stories']} stories",
+            "stat_listen": f"About {briefing['estimated_minutes']} min listen",
+            "stat_schedule": "Updated daily at 05:00 UK time",
+            "sign_off": briefing["sign_off"],
+            "sources_heading": "Sources & Original Articles",
+            "sources_note": "All reporting links from today's edition are collected here so your listening session stays uninterrupted.",
+            "footer": (
+                "Compiled automatically at 05:00 Europe/London from public RSS feeds of "
+                "The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, "
+                "South China Morning Post, and Hong Kong Free Press. "
+                "All stories are credited to their original publishers."
+            ),
+            "btn_read": "Read aloud",
+            "btn_pause": "Pause",
+            "btn_resume": "Resume",
+            "btn_listen": "Listen \u25b8",
+            "btn_reading": "Reading\u2026",
+            "btn_open_src": "Open original article \u2197",
+            "status_ready": f"Ready · {briefing['total_stories']} stories",
+            "status_reading": "Reading",
+            "status_paused": "Paused",
+            "status_done": "Finished reading briefing",
+            "label_intro": "Opening",
+            "label_closing": "Closing",
+            "sections": {},
+            "stories": {},
+        },
+        "yue": {
+            "html_lang": "zh-HK",
+            "page_title": f"早晨新聞簡報 — {briefing['date_yue']}",
+            "nav_brand": "早晨新聞簡報",
+            "nav_sources": "原文連結",
+            "edition_meta": f"{briefing['edition_label_yue']} · {briefing['updated_time_yue']}",
+            "edge_tip": "Edge 快捷鍵：",
+            "masthead_title": f"早晨，以下係 {briefing['date_yue']} 嘅新聞簡報。",
+            "masthead_lead": (
+                f"今日為你報道英國、全球同香港各五則重點新聞，成節大約需要 {briefing['estimated_minutes']} 分鐘。"
+            ),
+            "stat_stories": f"共 {briefing['total_stories']} 則新聞",
+            "stat_listen": f"大約 {briefing['estimated_minutes']} 分鐘",
+            "stat_schedule": "每日英國時間 05:00 更新",
+            "sign_off": briefing["sign_off_yue"],
+            "sources_heading": "新聞來源及原文連結",
+            "sources_note": "今日所有報道嘅原文連結都集中喺呢度，方便你專心收聽。",
+            "footer": (
+                "每日英國時間 05:00 自動整理自《衛報》、BBC新聞、天空新聞、半島電視台、"
+                "香港電台、《南華早報》及《香港自由新聞》公開 RSS 來源；"
+                "廣東話版本由自動翻譯生成並作本地用詞校對，所有內容版權歸原出版機構所有。"
+            ),
+            "btn_read": "朗讀新聞",
+            "btn_pause": "暫停",
+            "btn_resume": "繼續",
+            "btn_listen": "收聽 \u25b8",
+            "btn_reading": "朗讀緊\u2026",
+            "btn_open_src": "閱讀原文 \u2197",
+            "status_ready": f"準備好 · {briefing['total_stories']} 則新聞",
+            "status_reading": "朗讀緊",
+            "status_paused": "已暫停",
+            "status_done": "新聞簡報已讀完",
+            "label_intro": "開場",
+            "label_closing": "結尾",
+            "sections": {},
+            "stories": {},
+        },
+    }
+
     for sec in briefing["sections"]:
+        sec_id = sec["id"]
         nav_links.append(
-            f'<a href="#{sec["id"]}">{html.escape(sec["short_label"])}</a>'
+            f'<a href="#{sec_id}" data-sec-nav="{sec_id}">{html.escape(sec["short_label"])}</a>'
         )
+        i18n_payload["en"]["sections"][sec_id] = {
+            "short_label": sec["short_label"],
+            "heading": sec["heading"],
+            "spoken_intro": sec["spoken_intro"],
+        }
+        i18n_payload["yue"]["sections"][sec_id] = {
+            "short_label": sec["short_label_yue"],
+            "heading": sec["heading_yue"],
+            "spoken_intro": sec["spoken_intro_yue"],
+        }
 
         articles = []
         source_items = []
         for idx, story in enumerate(sec["stories"], start=1):
             ordinal = ORDINAL_WORDS[idx - 1] if idx <= len(ORDINAL_WORDS) else str(idx)
+            ordinal_yue = ORDINAL_WORDS_YUE[idx - 1] if idx <= len(ORDINAL_WORDS_YUE) else str(idx)
             num_label = f"{idx:02d}"
-            story_dom_id = f"{sec['id']}-story-{idx}"
+            story_dom_id = f"{sec_id}-story-{idx}"
             title_esc = html.escape(story["title"])
             spoken_title_esc = html.escape(story["spoken_title"])
             summary_esc = html.escape(story["summary"])
             source_esc = html.escape(story["source"])
             url_esc = html.escape(story["url"])
+
+            i18n_payload["en"]["stories"][story_dom_id] = {
+                "ordinal": f"Story {ordinal}. ",
+                "headline": story["spoken_title"],
+                "summary": story["summary"],
+                "credit": f"Reported by {story['source']}.",
+                "source_title": story["title"],
+                "source_outlet": story["source"],
+            }
+            i18n_payload["yue"]["stories"][story_dom_id] = {
+                "ordinal": f"第{ordinal_yue}則新聞。",
+                "headline": story["title_yue"],
+                "summary": story["summary_yue"],
+                "credit": f"由{story['source_yue']}報道。",
+                "source_title": story["title_yue"].rstrip("。"),
+                "source_outlet": story["source_yue"],
+            }
 
             subtle_link = ""
             if url_esc:
@@ -694,7 +961,7 @@ def render_html(briefing: dict[str, Any]) -> str:
                     f'Open original article &#8599;</a>'
                 )
                 source_items.append(
-                    f'<li><span class="src-num">{num_label}</span>'
+                    f'<li data-src-item="{story_dom_id}"><span class="src-num">{num_label}</span>'
                     f'<a href="{url_esc}" target="_blank" rel="noopener noreferrer">'
                     f'{title_esc}</a> '
                     f'<span class="src-outlet">&mdash; {source_esc}</span></li>'
@@ -704,9 +971,9 @@ def render_html(briefing: dict[str, Any]) -> str:
                 f"""<article class="story" id="{story_dom_id}">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">{num_label}</span>
-    <span class="sr-only">Story {ordinal}. </span>{spoken_title_esc}
+    <span class="sr-only story-ordinal">Story {ordinal}. </span><span class="story-title-text">{spoken_title_esc}</span>
   </h3>
-  <p class="story-body">{summary_esc} <span class="story-credit">Reported by {source_esc}.</span></p>
+  <p class="story-body"><span class="story-summary-text">{summary_esc}</span> <span class="story-credit">Reported by {source_esc}.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="{story_dom_id}">Listen &#9656;</button>
     {subtle_link}
@@ -715,10 +982,10 @@ def render_html(briefing: dict[str, Any]) -> str:
             )
 
         section_blocks.append(
-            f"""<section class="briefing-section" id="{sec['id']}" aria-labelledby="{sec['id']}-heading">
+            f"""<section class="briefing-section" id="{sec_id}" aria-labelledby="{sec_id}-heading">
   <div class="section-header">
-    <span class="section-kicker" aria-hidden="true">{html.escape(sec['heading'])}</span>
-    <h2 id="{sec['id']}-heading" class="section-spoken-heading">{html.escape(sec['spoken_intro'])}</h2>
+    <span class="section-kicker" aria-hidden="true" data-sec-kicker="{sec_id}">{html.escape(sec['heading'])}</span>
+    <h2 id="{sec_id}-heading" class="section-spoken-heading" data-sec-intro="{sec_id}">{html.escape(sec['spoken_intro'])}</h2>
   </div>
   <div class="story-list">
     {''.join(articles)}
@@ -729,19 +996,22 @@ def render_html(briefing: dict[str, Any]) -> str:
         if source_items:
             source_groups.append(
                 f"""<div class="source-group">
-  <h3>{html.escape(sec['heading'])}</h3>
+  <h3 data-src-group="{sec_id}">{html.escape(sec['heading'])}</h3>
   <ol>
     {''.join(source_items)}
   </ol>
 </div>"""
             )
 
+    safe_json = json.dumps(i18n_payload, ensure_ascii=False).replace("</", "<\\/")
+
     replacements = {
         "{{INLINE_CSS}}": css,
         "{{INLINE_JS}}": js,
+        "{{I18N_JSON}}": safe_json,
         "{{PAGE_TITLE}}": html.escape(f"{briefing['title']} — {briefing['date_spoken']}"),
         "{{META_DESCRIPTION}}": html.escape(
-            f"Daily morning news briefing for {briefing['date_spoken']}: top five UK, global, and Hong Kong stories formatted for Read Aloud in any browser."
+            f"Daily morning news briefing for {briefing['date_spoken']}: top five UK, global, and Hong Kong stories in English and Cantonese."
         ),
         "{{EDITION_LABEL}}": html.escape(briefing["edition_label"]),
         "{{DATE_SPOKEN}}": html.escape(briefing["date_spoken"]),
@@ -765,14 +1035,25 @@ def build() -> None:
     tz = ZoneInfo(cfg["timezone"])
     now_local = dt.datetime.now(tz)
     date_spoken = format_ordinal_date(now_local)
+    date_yue = format_cantonese_date(now_local)
 
-    seen_entries: list[tuple[set[str], set[str]]] = []
+    seen_entries: list[tuple[set[str], set[str], set[tuple[str, str]]]] = []
     seen_urls: set[str] = set()
     sections_out = []
     total_words = 0
     total_stories = 0
+    translated_count = 0
 
     for sec in cfg["sections"]:
+        sec_id = sec["id"]
+        sec_yue = SECTION_COPY_YUE.get(
+            sec_id,
+            {
+                "short_label": sec["short_label"],
+                "heading": sec["heading"],
+                "spoken_intro": sec["spoken_intro"],
+            },
+        )
         stories = select_section_stories(
             section_cfg=sec,
             count=int(cfg["stories_per_section"]),
@@ -781,15 +1062,47 @@ def build() -> None:
             seen_entries=seen_entries,
             seen_urls=seen_urls,
         )
+        batch_inputs: list[str] = []
+        for story in stories:
+            batch_inputs.append(story["title"])
+            batch_inputs.append(story["summary"])
+        batch_outputs = translate_batch_to_cantonese(batch_inputs)
+        zh_fallbacks: list[dict[str, str]] | None = None
+
+        for idx, story in enumerate(stories):
+            t_raw = batch_outputs[idx * 2] if idx * 2 < len(batch_outputs) else ""
+            s_raw = batch_outputs[idx * 2 + 1] if idx * 2 + 1 < len(batch_outputs) else ""
+            t_yue = polish_cantonese(t_raw, is_title=True) if t_raw else ""
+            s_yue = polish_cantonese(s_raw, is_title=False) if s_raw else ""
+            source_yue = OUTLET_NAMES_YUE.get(story["source"], story["source"])
+
+            if not (t_yue and s_yue):
+                if zh_fallbacks is None:
+                    zh_fallbacks = fetch_zh_fallback_stories(sec_id, len(stories))
+                if idx < len(zh_fallbacks):
+                    fb = zh_fallbacks[idx]
+                    t_yue = fb["title_yue"]
+                    s_yue = fb["summary_yue"]
+                    source_yue = fb["source_yue"]
+
+            story["title_yue"] = t_yue if t_yue else story["spoken_title"]
+            story["summary_yue"] = s_yue if s_yue else story["summary"]
+            story["source_yue"] = source_yue
+            if t_yue and s_yue:
+                translated_count += 1
+
         sec_words = sum(s["word_count"] for s in stories) + len(sec["spoken_intro"].split())
         total_words += sec_words
         total_stories += len(stories)
         sections_out.append(
             {
-                "id": sec["id"],
+                "id": sec_id,
                 "short_label": sec["short_label"],
+                "short_label_yue": sec_yue["short_label"],
                 "heading": sec["heading"],
+                "heading_yue": sec_yue["heading"],
                 "spoken_intro": sec["spoken_intro"],
+                "spoken_intro_yue": sec_yue["spoken_intro"],
                 "stories": stories,
             }
         )
@@ -803,17 +1116,25 @@ def build() -> None:
     briefing = {
         "title": cfg["title"],
         "edition_label": f"Morning Edition · {now_local.strftime('%d %B %Y')}",
+        "edition_label_yue": f"早晨版 · {now_local.year}年{now_local.month}月{now_local.day}日",
         "date_spoken": date_spoken,
+        "date_yue": date_yue,
         "generated_at_iso": now_local.isoformat(),
         "updated_time_label": f"Updated {now_local.strftime('%H:%M')} {tz_abbr}",
+        "updated_time_yue": f"更新於 {now_local.strftime('%H:%M')} {tz_abbr}",
         "total_stories": total_stories,
         "total_words": total_words,
         "estimated_minutes": listen_minutes,
+        "cantonese_translated_count": translated_count,
         "sections": sections_out,
         "sign_off": (
             f"That concludes your morning news briefing for {date_spoken}. "
             "All original reporting links are listed below for further reading. "
             "Wishing you a calm and productive day."
+        ),
+        "sign_off_yue": (
+            f"以上係 {date_yue} 嘅早晨新聞簡報。"
+            "所有原文連結已列於頁面下方，方便你隨時查閱。祝你有美好嘅一日。"
         ),
     }
 
@@ -821,7 +1142,10 @@ def build() -> None:
     rendered = render_html(briefing)
     OUTPUT_HTML.write_text(rendered, encoding="utf-8")
     OUTPUT_JSON.write_text(json.dumps(briefing, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[done] Wrote {OUTPUT_HTML} ({total_stories} stories, ~{listen_minutes} min listen)")
+    print(
+        f"[done] Wrote {OUTPUT_HTML} ({total_stories} stories, "
+        f"{translated_count}/{total_stories} translated to Cantonese, ~{listen_minutes} min listen)"
+    )
 
 
 if __name__ == "__main__":

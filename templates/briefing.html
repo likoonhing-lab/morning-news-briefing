@@ -16,19 +16,19 @@
 
   <div class="page-shell">
     <nav class="edition-nav" aria-label="Section navigation">
-      <span class="nav-brand">Morning Briefing</span>
+      <span class="nav-brand" id="nav-brand">Morning Briefing</span>
       <div class="nav-links">
         {{NAV_LINKS}}
-        <a href="#sources">Sources</a>
+        <a href="#sources" id="nav-sources">Sources</a>
       </div>
     </nav>
 
     <div class="edition-meta" aria-hidden="true">
-      <span>{{EDITION_LABEL}} &middot; {{UPDATED_TIME_LABEL}}</span>
-      <span class="edge-tip">Edge shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
+      <span id="edition-meta-text">{{EDITION_LABEL}} &middot; {{UPDATED_TIME_LABEL}}</span>
+      <span class="edge-tip"><span id="edge-tip-label">Edge shortcut:</span> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
     </div>
 
-    <section id="reader-controls" class="reader-bar" aria-label="Read aloud controls">
+    <section id="reader-controls" class="reader-bar" aria-label="Read aloud and language controls">
       <div class="reader-primary">
         <button id="reader-toggle" class="reader-btn reader-btn-primary" type="button" aria-pressed="false" aria-label="Read this news briefing aloud">
           <svg id="reader-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5z"/></svg>
@@ -48,6 +48,10 @@
       </div>
 
       <div class="reader-options">
+        <div class="lang-toggle" role="group" aria-label="Briefing language">
+          <button id="lang-en" class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">English</button>
+          <button id="lang-yue" class="lang-btn" type="button" data-lang="yue" aria-pressed="false">廣東話</button>
+        </div>
         <label class="reader-field">
           <span class="sr-only">Reading speed</span>
           <select id="reader-rate" aria-label="Reading speed">
@@ -61,43 +65,44 @@
         <label class="reader-field reader-voice-field">
           <span class="sr-only">Voice</span>
           <select id="reader-voice" aria-label="Reading voice">
-            <option value="">Default English</option>
+            <option value="">Default voice</option>
           </select>
         </label>
       </div>
 
-      <p id="reader-unsupported" class="reader-note" hidden>Built-in speech is unavailable in this browser. Open this page in Microsoft Edge and press Ctrl + Shift + U to listen.</p>
+      <p id="reader-note" class="reader-note" hidden></p>
     </section>
 
     <main id="morning-briefing" class="briefing">
       <header class="masthead">
-        <h1 class="masthead-title">Good morning. Here is your news briefing for {{DATE_SPOKEN}}.</h1>
-        <p class="masthead-lead">Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about {{LISTEN_MINUTES}} minutes.</p>
+        <h1 class="masthead-title" id="masthead-title">Good morning. Here is your news briefing for {{DATE_SPOKEN}}.</h1>
+        <p class="masthead-lead" id="masthead-lead">Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about {{LISTEN_MINUTES}} minutes.</p>
         <div class="edition-stats" aria-hidden="true">
-          <span>{{TOTAL_STORIES}} stories</span>
-          <span>About {{LISTEN_MINUTES}} min listen</span>
-          <span>Updated daily at 05:00 UK time</span>
+          <span id="stat-stories">{{TOTAL_STORIES}} stories</span>
+          <span id="stat-listen">About {{LISTEN_MINUTES}} min listen</span>
+          <span id="stat-schedule">Updated daily at 05:00 UK time</span>
         </div>
       </header>
 
       {{SECTIONS_HTML}}
 
       <div class="sign-off">
-        <p>{{SIGN_OFF}}</p>
+        <p id="sign-off-text">{{SIGN_OFF}}</p>
       </div>
     </main>
 
     <aside id="sources" class="sources-directory" aria-label="Original article links">
-      <h2>Sources &amp; Original Articles</h2>
-      <p class="sources-note">All reporting links from today's edition are collected here so your listening session stays uninterrupted.</p>
+      <h2 id="sources-heading">Sources &amp; Original Articles</h2>
+      <p class="sources-note" id="sources-note">All reporting links from today's edition are collected here so your listening session stays uninterrupted.</p>
       {{SOURCES_HTML}}
     </aside>
 
     <footer class="site-footer">
-      <p>Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
+      <p id="site-footer-text">Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
     </footer>
   </div>
 
+  <script id="briefing-i18n" type="application/json">{{I18N_JSON}}</script>
   <script>
 {{INLINE_JS}}
   </script>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morning News Briefing — Friday, 1 January 2027</title>
-  <meta name="description" content="Daily morning news briefing for Friday, 1 January 2027: top five UK, global, and Hong Kong stories formatted for Read Aloud in any browser." />
+  <title>Morning News Briefing — Saturday, 2 January 2027</title>
+  <meta name="description" content="Daily morning news briefing for Saturday, 2 January 2027: top five UK, global, and Hong Kong stories in English and Cantonese." />
   <meta name="theme-color" content="#f7f3eb" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c3426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23fcfaf5'%3EM%3C/text%3E%3C/svg%3E" />
   <style>
@@ -468,7 +468,7 @@ a:focus-visible {
 
 .reader-status {
   margin-left: 0.25rem;
-  max-width: 175px;
+  max-width: 145px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 0.78rem;
@@ -478,9 +478,54 @@ a:focus-visible {
 
 .reader-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   min-width: 0;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  height: 2.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper-elevated);
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn + .lang-btn {
+  border-left: 1px solid var(--rule);
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.lang-btn.is-active {
+  background: var(--ink);
+  color: #fcfaf5;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .reader-field select {
@@ -502,7 +547,7 @@ a:focus-visible {
 }
 
 .reader-voice-field select {
-  max-width: 172px;
+  max-width: 158px;
   text-overflow: ellipsis;
 }
 
@@ -511,6 +556,17 @@ a:focus-visible {
   margin: 0.15rem 0 0;
   font-size: 0.78rem;
   color: var(--accent);
+}
+
+/* Hong Kong Traditional Chinese typography when Cantonese mode is selected */
+html[lang="zh-HK"] body {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang HK", "Microsoft JhengHei", "Heiti TC", Georgia, serif;
+  line-height: 1.88;
+  letter-spacing: 0.015em;
+}
+
+html[lang="zh-HK"] .story-body {
+  line-height: 1.92;
 }
 
 /* Gentle live highlight while reading aloud */
@@ -741,19 +797,19 @@ a:focus-visible {
 
   <div class="page-shell">
     <nav class="edition-nav" aria-label="Section navigation">
-      <span class="nav-brand">Morning Briefing</span>
+      <span class="nav-brand" id="nav-brand">Morning Briefing</span>
       <div class="nav-links">
-        <a href="#uk">UK</a> <a href="#global">Global</a> <a href="#hong-kong">Hong Kong</a>
-        <a href="#sources">Sources</a>
+        <a href="#uk" data-sec-nav="uk">UK</a> <a href="#global" data-sec-nav="global">Global</a> <a href="#hong-kong" data-sec-nav="hong-kong">Hong Kong</a>
+        <a href="#sources" id="nav-sources">Sources</a>
       </div>
     </nav>
 
     <div class="edition-meta" aria-hidden="true">
-      <span>Morning Edition · 01 January 2027 &middot; Updated 10:39 GMT</span>
-      <span class="edge-tip">Edge shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
+      <span id="edition-meta-text">Morning Edition · 02 January 2027 &middot; Updated 10:16 GMT</span>
+      <span class="edge-tip"><span id="edge-tip-label">Edge shortcut:</span> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></span>
     </div>
 
-    <section id="reader-controls" class="reader-bar" aria-label="Read aloud controls">
+    <section id="reader-controls" class="reader-bar" aria-label="Read aloud and language controls">
       <div class="reader-primary">
         <button id="reader-toggle" class="reader-btn reader-btn-primary" type="button" aria-pressed="false" aria-label="Read this news briefing aloud">
           <svg id="reader-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5z"/></svg>
@@ -773,6 +829,10 @@ a:focus-visible {
       </div>
 
       <div class="reader-options">
+        <div class="lang-toggle" role="group" aria-label="Briefing language">
+          <button id="lang-en" class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">English</button>
+          <button id="lang-yue" class="lang-btn" type="button" data-lang="yue" aria-pressed="false">廣東話</button>
+        </div>
         <label class="reader-field">
           <span class="sr-only">Reading speed</span>
           <select id="reader-rate" aria-label="Reading speed">
@@ -786,236 +846,237 @@ a:focus-visible {
         <label class="reader-field reader-voice-field">
           <span class="sr-only">Voice</span>
           <select id="reader-voice" aria-label="Reading voice">
-            <option value="">Default English</option>
+            <option value="">Default voice</option>
           </select>
         </label>
       </div>
 
-      <p id="reader-unsupported" class="reader-note" hidden>Built-in speech is unavailable in this browser. Open this page in Microsoft Edge and press Ctrl + Shift + U to listen.</p>
+      <p id="reader-note" class="reader-note" hidden></p>
     </section>
 
     <main id="morning-briefing" class="briefing">
       <header class="masthead">
-        <h1 class="masthead-title">Good morning. Here is your news briefing for Friday, 1 January 2027.</h1>
-        <p class="masthead-lead">Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about 9 minutes.</p>
+        <h1 class="masthead-title" id="masthead-title">Good morning. Here is your news briefing for Saturday, 2 January 2027.</h1>
+        <p class="masthead-lead" id="masthead-lead">Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about 9 minutes.</p>
         <div class="edition-stats" aria-hidden="true">
-          <span>15 stories</span>
-          <span>About 9 min listen</span>
-          <span>Updated daily at 05:00 UK time</span>
+          <span id="stat-stories">15 stories</span>
+          <span id="stat-listen">About 9 min listen</span>
+          <span id="stat-schedule">Updated daily at 05:00 UK time</span>
         </div>
       </header>
 
       <section class="briefing-section" id="uk" aria-labelledby="uk-heading">
   <div class="section-header">
-    <span class="section-kicker" aria-hidden="true">United Kingdom</span>
-    <h2 id="uk-heading" class="section-spoken-heading">First, your top five stories from the United Kingdom.</h2>
+    <span class="section-kicker" aria-hidden="true" data-sec-kicker="uk">United Kingdom</span>
+    <h2 id="uk-heading" class="section-spoken-heading" data-sec-intro="uk">First, your top five stories from the United Kingdom.</h2>
   </div>
   <div class="story-list">
     <article class="story" id="uk-story-1">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">01</span>
-    <span class="sr-only">Story one. </span>Storm Eric ushers in UK new year with snow, ice and wind warnings.
+    <span class="sr-only story-ordinal">Story one. </span><span class="story-title-text">Burnham urged Trump to consider &#x27;alternatives&#x27; to Iran attacks in call.</span>
   </h3>
-  <p class="story-body">Snow expected in parts of Wales, Midlands and southern England after man dies in Cairngorms &#x27;small avalanche&#x27;. Storm Eric will bring heavy rain, strong winds and snow in England and Wales on New Year&#x27;s Day, while climbers in the Scottish Highlands have been urged to take extra care after the death of a mountaineer in the Cairngorms. Weather warnings remain in place across large parts of the UK on Friday. <span class="story-credit">Reported by The Guardian.</span></p>
+  <p class="story-body"><span class="story-summary-text">In call with US president, PM reiterated need for &#x27;meaningful diplomacy&#x27;, Downing Street spokesperson says. US and Israel attack Iran, latest updates. Andy Burnham attempted to persuade Donald Trump to consider &quot;alternatives&quot; to attacking Iran during a telephone call before renewed US military action in Iran. But the UK prime minister&#x27;s appeal for &quot;restraint&quot; went unheeded, with the US president confirming on Saturday morning that joint action with Israel had resumed.</span> <span class="story-credit">Reported by The Guardian.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="uk-story-1">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.theguardian.com/politics/2027/jan/02/burnham-urged-trump-to-consider-alternatives-to-iran-attacks-in-call" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="uk-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
-    <span class="sr-only">Story two. </span>Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out.
+    <span class="sr-only story-ordinal">Story two. </span><span class="story-title-text">Nationwide lobbies UK to let building societies sell potentially risky products to businesses.</span>
   </h3>
-  <p class="story-body">Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired. A subsidiary of the UK&#x27;s largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, &quot;unlawfully&quot; collected direct debits from thousands of pet owners, legal filings set out. Independent Vetcare Limited (IVL), which is part owned by the Swiss conglomerate Nestlé and operates about 900 UK practices employing about 8,000 vets and veterinary nurses, is locked in a long-running dispute with Clifford and Jacqueline Lay, a husband and wife team who set up a payment processing startup acquired by the vet group in 2020. <span class="story-credit">Reported by The Guardian.</span></p>
+  <p class="story-body"><span class="story-summary-text">Exclusive: Executives said being able to offer commodity hedging products would help level playing field with banks. Nationwide has been lobbying the government for changes to UK laws that would allow building societies to start selling potentially risky investment banking products to business customers. It is understood that executives have told officials that being able to offer commodity hedging products, which are typically sold by investment banks to protect businesses from price fluctuations, will help level the playing field against UK bank rivals.</span> <span class="story-credit">Reported by The Guardian.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="uk-story-2">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.theguardian.com/business/2027/jan/02/nationwide-lobbies-uk-building-societies-businesses-commodity-hedging" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="uk-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
-    <span class="sr-only">Story three. </span>Energy bills rise for millions as price cap jumps by 26 percent.
+    <span class="sr-only story-ordinal">Story three. </span><span class="story-title-text">Storm Eric brings snow and ice for parts of the UK.</span>
   </h3>
-  <p class="story-body">Regulator Ofgem&#x27;s new price cap has now taken effect, pushing up the cost of domestic energy by 26 percent for those on variable tariffs in England, Scotland and Wales. The rising costs, which come as temperatures dip, reflect the higher price of wholesale gas, caused primarily by the impact of the Iran war. The government will start making one-off 100 pounds payments to more than 20 million households from Monday but charities say debt and illness could rise. <span class="story-credit">Reported by BBC News.</span></p>
+  <p class="story-body"><span class="story-summary-text">Storm Eric is bringing snow, ice and strong winds, with weather warnings in place for parts of the UK into the weekend. The Met Office yellow warnings for ice have been in place across parts of the UK since Friday afternoon and end later on Saturday morning. Temperatures dropped as low as -5 or -6C (23 or 21F) in rural parts of northern England and Scotland overnight into Saturday, the Met Office said. There are amber and yellow cold health alerts in England until Monday.</span> <span class="story-credit">Reported by BBC News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="uk-story-3">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="uk-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
-    <span class="sr-only">Story four. </span>Lifelong smoking ban for under-18s starts in UK.
+    <span class="sr-only story-ordinal">Story four. </span><span class="story-title-text">David Miliband warns of &#x27;dangerous&#x27; 2027 for world with &#x27;no-one really in charge&#x27;.</span>
   </h3>
-  <p class="story-body">A new law banning the sale of cigarettes and tobacco to anyone born on or after 1 January 2009 has come into force in the UK. The law means children who turn 18 from Friday onwards will never be able to buy cigarettes or tobacco legally, as part of government plans to create a smoke-free generation. The ban will protect future generations by preventing hundreds of thousands of strokes, lung cancers and smoking-linked deaths by the end of the century, and reduce pressure on the health service, the government says. <span class="story-credit">Reported by BBC News.</span></p>
+  <p class="story-body"><span class="story-summary-text">Watch: Former foreign secretary tells BBC Radio 4&#x27;s Today programme there are &quot;no guardrails around the power of the most powerful&quot; Former Foreign Secretary David Miliband has said 2027 is &quot;shaping up to be a year of living dangerously&quot;. Speaking in an interview with BBC Radio 4&#x27;s Today programme recorded before Friday&#x27;s US-Israeli strikes on Iran, Miliband said &quot;no-one is really in charge&quot; and &quot;a world without policemen is a very dangerous world&quot;.</span> <span class="story-credit">Reported by BBC News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="uk-story-4">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cr8661pglw9go" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="uk-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
-    <span class="sr-only">Story five. </span>UK launches tariffs on high-carbon imports to level playing field for domestic firms.
+    <span class="sr-only story-ordinal">Story five. </span><span class="story-title-text">Rich countries holding up global treaty to tax oil and gas profits, Greenpeace says.</span>
   </h3>
-  <p class="story-body">Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel. High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate. However, some experts have warned that developing countries could be placed at a disadvantage by the UK&#x27;s new system of green tariffs and say it should be adjusted. <span class="story-credit">Reported by The Guardian.</span></p>
+  <p class="story-body"><span class="story-summary-text">UN framework aims to generate billions of dollars a year for poor and vulnerable communities hit by the climate crisis. A global tax treaty that could force fossil fuel companies to pay for their damage to the climate is being held up by rows over existing tax arrangements among leading countries, the Guardian has learned.</span> <span class="story-credit">Reported by The Guardian.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="uk-story-5">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.theguardian.com/global-development/2027/jan/02/rich-countries-holding-up-global-treaty-to-tax-oil-and-gas-profits-greenpeace-says" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article>
   </div>
 </section>
 <section class="briefing-section" id="global" aria-labelledby="global-heading">
   <div class="section-header">
-    <span class="section-kicker" aria-hidden="true">Global News</span>
-    <h2 id="global-heading" class="section-spoken-heading">Turning now to global news. Here are the top five international stories.</h2>
+    <span class="section-kicker" aria-hidden="true" data-sec-kicker="global">Global News</span>
+    <h2 id="global-heading" class="section-spoken-heading" data-sec-intro="global">Turning now to global news. Here are the top five international stories.</h2>
   </div>
   <div class="story-list">
     <article class="story" id="global-story-1">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">01</span>
-    <span class="sr-only">Story one. </span>After 30 years, is the ANC&#x27;s domination of South African politics fading?
+    <span class="sr-only story-ordinal">Story one. </span><span class="story-title-text">DR Congo agrees one-month &#x27;humanitarian&#x27; ceasefire with rebel groups.</span>
   </h3>
-  <p class="story-body">Failure to improve people&#x27;s lives and persistent corruption allegations cost the party dearly in recent elections. As the dust settled on November&#x27;s local elections, South Africans faced a familiar sight: the once mighty African National Congress in decline. As the party prepares to choose a new leader next year, the former liberation movement has so far been unable to make the changes needed to turn its fortunes around. Voters across the country were fed up with the dire state of their municipalities, from water and power cuts to potholes and uncollected rubbish. <span class="story-credit">Reported by The Guardian.</span></p>
+  <p class="story-body"><span class="story-summary-text">Agreement covers areas of country&#x27;s east where conflict has made it harder to contain deadly outbreak of Ebola. The Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country&#x27;s east, where conflict has made it harder to contain an outbreak of Ebola. The ceasefire, described as a &quot;humanitarian pause&quot;, between the government and the Front for the Refoundation of the Nation (FRN), a rebel alliance, came into force late on Thursday and covers areas of North Kivu and South Kivu provinces.</span> <span class="story-credit">Reported by The Guardian.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="global-story-1">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="global-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
-    <span class="sr-only">Story two. </span>More than 40 dead and dozens missing in Kashmir avalanche that buried village.
+    <span class="sr-only story-ordinal">Story two. </span><span class="story-title-text">What we know about US and Israel&#x27;s latest strikes on Iran.</span>
   </h3>
-  <p class="story-body">Rescue operations have entered their second day after a massive avalanche hit a remote village in Indian-administered Kashmir, leaving more than 40 people dead and dozens missing, local officials said. The death toll is expected to go up - a federal minister earlier put the number at 65, saying bad weather conditions were impeding the recovery of bodies. The avalanche buried homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir. <span class="story-credit">Reported by BBC News.</span></p>
+  <p class="story-body"><span class="story-summary-text">The US and Israel have launched a series of strikes on Iran, reigniting the war that began last February, with Tehran responding by attacking countries across the Middle East. Explosions were heard in capital Tehran and across the country as US President Donald Trump confirmed a &quot;missile, aerial, and drone attack&quot; on Iran, while the Israel Defense Forces (IDF) said targets had included &quot;military commanders, missile launch sites, and aerial defense systems in central and western Iran&quot;. Iranian leaders have vowed a &quot;crushing&quot; response.</span> <span class="story-credit">Reported by BBC News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="global-story-2">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cw0778394981o" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="global-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
-    <span class="sr-only">Story three. </span>Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order.
+    <span class="sr-only story-ordinal">Story three. </span><span class="story-title-text">Analysis: Trump reignites Iran war and readies for fight with Congress.</span>
   </h3>
-  <p class="story-body">Ruling junta&#x27;s &#x27;unlawful&#x27; order could leave Mahamid nomads stateless, say rights groups. Tens of thousands of Arab nomads have fled Niger ahead of a 31 December deadline for them to leave the country over alleged support for jihadists. The interior minister, Gen Mohamed Toumba, announced the expulsion of the Mahamid Arabs in April, alleging that some of them were supporting armed groups operating in the Lake Chad basin. <span class="story-credit">Reported by The Guardian.</span></p>
+  <p class="story-body"><span class="story-summary-text">American voters had given his Republican Party a sweeping rebuke, and polls indicated that the economic costs of the Iran War - namely rising fuel prices - were a major reason why. I don&#x27;t think there&#x27;s any reason to.&quot; As always with a Trump presidency, much can change in a short amount of time. At some point recently, he appears to have reversed course - culminating in a series of meetings with top military advisers and these major New Year&#x27;s Day missile and drone strikes.</span> <span class="story-credit">Reported by BBC News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="global-story-3">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/cmkggry0lkxgo" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="global-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
-    <span class="sr-only">Story four. </span>&#x27;Nothing imminent&#x27; planned against Iran, Trump says after reports he was weighing strikes.
+    <span class="sr-only story-ordinal">Story four. </span><span class="story-title-text">London offers &#x27;message of togetherness&#x27; as world welcomes in new year.</span>
   </h3>
-  <p class="story-body">US President Donald Trump has said there was &quot;nothing imminent&quot; planned against Iran following reports he was considering renewed strikes against the country. When questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of &quot;misbehaving&quot;. On Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country&#x27;s armed forces were &quot; locked and loaded to confront any new aggression &quot;. <span class="story-credit">Reported by BBC News.</span></p>
+  <p class="story-body"><span class="story-summary-text">Sadiq Khan offers apparent riposte to city&#x27;s critics in display that included &#x27;critical warning&#x27; from David Attenborough. London&#x27;s annual new year fireworks display were intended to be a &quot;powerful message of togetherness&quot;, according to the office of its mayor, Sadiq Khan, in an apparent riposte to critics of the city including Donald Trump. &quot;London is for everyone. Come and see for yourself,&quot; said a voiceover from Khan, whose office is spending 7 million pounds on a campaign to challenge disinformation about the capital promoted by the US president and others.</span> <span class="story-credit">Reported by The Guardian.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="global-story-4">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="global-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
-    <span class="sr-only">Story five. </span>Israeli attacks in Gaza kill 14, including two children.
+    <span class="sr-only story-ordinal">Story five. </span><span class="story-title-text">Colombia&#x27;s president says strike on drug trafficking group kills 31.</span>
   </h3>
-  <p class="story-body">According to medical sources, three people were killed. Medical sources also confirmed that Israeli soldiers shot and killed a Palestinian in the Jabalia refugee camp, in northern Gaza. The bodies of 10 people have been recovered overnight following Israeli attacks in Gaza City, including seven people from the same family killed in an Israeli attack shortly before the embattled Gaza Strip was due to ring in the New Year. Minutes before midnight, Israeli artillery shelling in the Tuffah neighbourhood of Gaza City killed seven people, including two children, Palestinian sources there reported on Friday. <span class="story-credit">Reported by Al Jazeera.</span></p>
+  <p class="story-body"><span class="story-summary-text">In a post on X, Abelardo De la Espriella said Friday&#x27;s air force and army operation targeted the &quot;Conquistadores de la Sierra Nevada&quot; group. Two people were captured and 24 guns seized in the northern La Guajira department. Authorities are still identifying bodies and have not said whether the leader of the group, Fredy Castillo, is among the dead. Since taking office in early August, De la Espriella has announced the halting of talks with armed groups and ramped up military operations.</span> <span class="story-credit">Reported by Al Jazeera.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="global-story-5">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article>
   </div>
 </section>
 <section class="briefing-section" id="hong-kong" aria-labelledby="hong-kong-heading">
   <div class="section-header">
-    <span class="section-kicker" aria-hidden="true">Hong Kong</span>
-    <h2 id="hong-kong-heading" class="section-spoken-heading">Finally, your top five stories from Hong Kong.</h2>
+    <span class="section-kicker" aria-hidden="true" data-sec-kicker="hong-kong">Hong Kong</span>
+    <h2 id="hong-kong-heading" class="section-spoken-heading" data-sec-intro="hong-kong">Finally, your top five stories from Hong Kong.</h2>
   </div>
   <div class="story-list">
     <article class="story" id="hong-kong-story-1">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">01</span>
-    <span class="sr-only">Story one. </span>Utility fees and fares climb as New Year rolls in.
+    <span class="sr-only story-ordinal">Story one. </span><span class="story-title-text">Subsidised drugs&#x27; list hits 151 of 400 targeted.</span>
   </h3>
-  <p class="story-body">The public will have to dig deeper into their pockets with the arrival of the New Year as power tariffs, bus and ferry fares, and Housing Authority-managed car park charges rise. The city&#x27;s two energy giants, CLP Power and Hongkong Electric, are raising their tariffs by 1.8 percent and 7.9 percent year on year, respectively. The increases, which take effect on Friday, bring the per-unit average net tariff to 143.2 cents at CLP and 176.2 cents at HK Electric, though the latter utility&#x27;s fuel charge is actually 2.2 percent lower than last month&#x27;s. <span class="story-credit">Reported by RTHK News.</span></p>
+  <p class="story-body"><span class="story-summary-text">Hong Kong&#x27;s Community Drug Formulary has been operating smoothly since its launch on Wednesday and now covers 151 medications, according to Cheung Wai-lun, director of the Health Bureau&#x27;s Strategic Purchasing Office. The subsidised drug list allows private family doctors under the Primary Healthcare Co-care Network to prescribe listed medications to about 70,000 patients in the treatment phase, offering a heavily subsidised option for both existing chronic-care treatments and newly added drugs. Speaking on an RTHK programme on Saturday, Cheung said he expects the list to include 200 to 400 medications in the long run.</span> <span class="story-credit">Reported by RTHK News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="hong-kong-story-1">Listen &#9656;</button>
-    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883677-20270101.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883771-20270102.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="hong-kong-story-2">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">02</span>
-    <span class="sr-only">Story two. </span>Hong Kong&#x27;s 2026 mean temperature of 24.8 degrees ties 2024 as warmest year on record.
+    <span class="sr-only story-ordinal">Story two. </span><span class="story-title-text">Incoming Baptist University president pledges open dialogue and transparency.</span>
   </h3>
-  <p class="story-body">Hong Kong&#x27;s annual mean temperature reached 24.8 degrees Celsius (76.6 Fahrenheit) in 2026, tying 2024 as the city&#x27;s warmest year since records began in 1884. The Hong Kong Observatory said on Friday that the figure made 2026 one of the warmest years on record. According to the forecaster&#x27;s records, the city&#x27;s annual mean temperature first hit 24 degrees in 1998 and has soared above it eight times between 2015 and 2026. <span class="story-credit">Reported by South China Morning Post.</span></p>
+  <p class="story-body"><span class="story-summary-text">Hong Kong&#x27;s Baptist University&#x27;s incoming president has pledged to keep his door open and maintain dialogue with stakeholders to avoid any perception that decisions are made behind closed doors. Francis Chan Ka-leung, the university&#x27;s next president and vice-chancellor, made the pledge on Saturday when asked whether he would maintain dialogue with students and staff who frequently expressed views on university policies.</span> <span class="story-credit">Reported by South China Morning Post.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="hong-kong-story-2">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/health-environment/article/3380074/hong-kongs-2026-mean-temperature-248-degrees-ties-2024-warmest-year-record" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/health-environment/article/3380124/incoming-baptist-university-president-pledges-open-dialogue-and-transparency" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="hong-kong-story-3">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">03</span>
-    <span class="sr-only">Story three. </span>Happy trails as New Year break begins for mainland.
+    <span class="sr-only story-ordinal">Story three. </span><span class="story-title-text">Hotel, catering, tourism hopes up for Lunar New Year.</span>
   </h3>
-  <p class="story-body">West Kowloon High-Speed Rail Station was packed with visitors on Friday morning as New Year&#x27;s Day marked the start of a three-day holiday on the mainland. A traveller from Jiangxi said she and a friend had booked a hotel room in Tsim Sha Tsui for around 2,000 Hong Kong dollars a night. They plan to visit Disneyland and go sightseeing in urban areas, and expect to spend about 8,000 Hong Kong dollars during their two-day stay. <span class="story-credit">Reported by RTHK News.</span></p>
+  <p class="story-body"><span class="story-summary-text">Tourism and catering leaders expect an uptick in business in the coming Lunar New Year period, following promising turnover during the Christmas and New Year holidays that saw hotels report near 90 percent occupancy rates. Speaking on Commercial Radio on Saturday, lawmaker and Miramar Group chief operating officer Alan Chan said he expects stronger hotel bookings over the Lunar New Year, noting that with the holiday beginning on a weekend, more mainlanders are likely to opt for short-haul stays. &quot;During these few days, room rates will definitely be high and good,&quot; he said.</span> <span class="story-credit">Reported by RTHK News.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="hong-kong-story-3">Listen &#9656;</button>
-    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883665-20270101.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://news.rthk.hk/rthk/en/component/k2/1883759-20270102.htm" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="hong-kong-story-4">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">04</span>
-    <span class="sr-only">Story four. </span>New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed.
+    <span class="sr-only story-ordinal">Story four. </span><span class="story-title-text">Police investigate fatal accident of cyclist, 58, on Hong Kong Island.</span>
   </h3>
-  <p class="story-body">A Cathay Pacific flight from Taipei to Hong Kong was delayed by more than 10 hours on Friday due to a technical issue, frustrating passengers travelling for the New Year holiday. Flight CX407, operated by a Boeing 777-300, was scheduled to depart Taiwan Taoyuan International Airport at about 8 a.m. but was later rescheduled to 6.30 p.m. according to the flight status page on Cathay&#x27;s website. <span class="story-credit">Reported by South China Morning Post.</span></p>
+  <p class="story-body"><span class="story-summary-text">Police are investigating a fatal cycling accident involving a 58-year-old man in the south of Hong Kong Island. The force said on Saturday that the man was riding northbound along Shek O Road at 12.27 p.m. when he lost control and crashed into a slope. The man suffered a head injury and was rushed to Pamela Youde Nethersole Eastern Hospital in Chai Wan in an unconscious state. He was certified dead at 1.44 p.m. Police said an investigation was under way by the special investigation team of traffic,.</span> <span class="story-credit">Reported by South China Morning Post.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="hong-kong-story-4">Listen &#9656;</button>
-    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://www.scmp.com/news/hong-kong/article/3380123/police-investigate-fatal-accident-cyclist-58-hong-kong-island" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article><article class="story" id="hong-kong-story-5">
   <h3 class="story-headline">
     <span class="story-marker" aria-hidden="true">05</span>
-    <span class="sr-only">Story five. </span>Xi says &#x27;historic&#x27; meeting with Trump, Putin positive for global stability.
+    <span class="sr-only story-ordinal">Story five. </span><span class="story-title-text">China court declares main Evergrande property unit bankrupt.</span>
   </h3>
-  <p class="story-body">The &quot;historic&quot; trilateral summit in November between the leaders of China, the United States and Russia was positive for global stability and security, Chinese President Xi Jinping said Thursday. <span class="story-credit">Reported by Hong Kong Free Press.</span></p>
+  <p class="story-body"><span class="story-summary-text">A Chinese court has declared bankrupt the main property unit of Evergrande Group, a significant though widely expected development for the firm that became a symbol of the domestic industry&#x27;s entrenched woes.</span> <span class="story-credit">Reported by Hong Kong Free Press.</span></p>
   <div class="story-actions" aria-hidden="true">
     <button class="story-listen" type="button" data-story-id="hong-kong-story-5">Listen &#9656;</button>
-    <a class="story-ext" href="https://hongkongfp.com/2027/01/01/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability/" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
+    <a class="story-ext" href="https://hongkongfp.com/2027/01/02/china-court-declares-main-evergrande-property-unit-bankrupt/" target="_blank" rel="noopener noreferrer" tabindex="-1">Open original article &#8599;</a>
   </div>
 </article>
   </div>
 </section>
 
       <div class="sign-off">
-        <p>That concludes your morning news briefing for Friday, 1 January 2027. All original reporting links are listed below for further reading. Wishing you a calm and productive day.</p>
+        <p id="sign-off-text">That concludes your morning news briefing for Saturday, 2 January 2027. All original reporting links are listed below for further reading. Wishing you a calm and productive day.</p>
       </div>
     </main>
 
     <aside id="sources" class="sources-directory" aria-label="Original article links">
-      <h2>Sources &amp; Original Articles</h2>
-      <p class="sources-note">All reporting links from today's edition are collected here so your listening session stays uninterrupted.</p>
+      <h2 id="sources-heading">Sources &amp; Original Articles</h2>
+      <p class="sources-note" id="sources-note">All reporting links from today's edition are collected here so your listening session stays uninterrupted.</p>
       <div class="source-group">
-  <h3>United Kingdom</h3>
+  <h3 data-src-group="uk">United Kingdom</h3>
   <ol>
-    <li><span class="src-num">01</span><a href="https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings" target="_blank" rel="noopener noreferrer">Storm Eric ushers in UK new year with snow, ice and wind warnings</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">02</span><a href="https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out" target="_blank" rel="noopener noreferrer">Subsidiary of veterinary group &#x27;unlawfully&#x27; collected direct debits from pet owners, legal filings set out</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">03</span><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" target="_blank" rel="noopener noreferrer">Energy bills rise for millions as price cap jumps by 26 percent</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">04</span><a href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer">Lifelong smoking ban for under-18s starts in UK</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">05</span><a href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank" rel="noopener noreferrer">UK launches tariffs on high-carbon imports to level playing field for domestic firms</a> <span class="src-outlet">&mdash; The Guardian</span></li>
+    <li data-src-item="uk-story-1"><span class="src-num">01</span><a href="https://www.theguardian.com/politics/2027/jan/02/burnham-urged-trump-to-consider-alternatives-to-iran-attacks-in-call" target="_blank" rel="noopener noreferrer">Burnham urged Trump to consider &#x27;alternatives&#x27; to Iran attacks in call</a> <span class="src-outlet">&mdash; The Guardian</span></li><li data-src-item="uk-story-2"><span class="src-num">02</span><a href="https://www.theguardian.com/business/2027/jan/02/nationwide-lobbies-uk-building-societies-businesses-commodity-hedging" target="_blank" rel="noopener noreferrer">Nationwide lobbies UK to let building societies sell potentially risky products to businesses</a> <span class="src-outlet">&mdash; The Guardian</span></li><li data-src-item="uk-story-3"><span class="src-num">03</span><a href="https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo" target="_blank" rel="noopener noreferrer">Storm Eric brings snow and ice for parts of the UK</a> <span class="src-outlet">&mdash; BBC News</span></li><li data-src-item="uk-story-4"><span class="src-num">04</span><a href="https://www.bbc.co.uk/news/articles/cr8661pglw9go" target="_blank" rel="noopener noreferrer">David Miliband warns of &#x27;dangerous&#x27; 2027 for world with &#x27;no-one really in charge&#x27;</a> <span class="src-outlet">&mdash; BBC News</span></li><li data-src-item="uk-story-5"><span class="src-num">05</span><a href="https://www.theguardian.com/global-development/2027/jan/02/rich-countries-holding-up-global-treaty-to-tax-oil-and-gas-profits-greenpeace-says" target="_blank" rel="noopener noreferrer">Rich countries holding up global treaty to tax oil and gas profits, Greenpeace says</a> <span class="src-outlet">&mdash; The Guardian</span></li>
   </ol>
 </div>
 <div class="source-group">
-  <h3>Global News</h3>
+  <h3 data-src-group="global">Global News</h3>
   <ol>
-    <li><span class="src-num">01</span><a href="https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading" target="_blank" rel="noopener noreferrer">After 30 years, is the ANC&#x27;s domination of South African politics fading?</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">02</span><a href="https://www.bbc.co.uk/news/articles/cw0778394981o" target="_blank" rel="noopener noreferrer">More than 40 dead and dozens missing in Kashmir avalanche that buried village</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">03</span><a href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order" target="_blank" rel="noopener noreferrer">Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order</a> <span class="src-outlet">&mdash; The Guardian</span></li><li><span class="src-num">04</span><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o" target="_blank" rel="noopener noreferrer">&#x27;Nothing imminent&#x27; planned against Iran, Trump says after reports he was weighing strikes</a> <span class="src-outlet">&mdash; BBC News</span></li><li><span class="src-num">05</span><a href="https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children" target="_blank" rel="noopener noreferrer">Israeli attacks in Gaza kill 14, including two children</a> <span class="src-outlet">&mdash; Al Jazeera</span></li>
+    <li data-src-item="global-story-1"><span class="src-num">01</span><a href="https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups" target="_blank" rel="noopener noreferrer">DR Congo agrees one-month &#x27;humanitarian&#x27; ceasefire with rebel groups</a> <span class="src-outlet">&mdash; The Guardian</span></li><li data-src-item="global-story-2"><span class="src-num">02</span><a href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do" target="_blank" rel="noopener noreferrer">What we know about US and Israel&#x27;s latest strikes on Iran</a> <span class="src-outlet">&mdash; BBC News</span></li><li data-src-item="global-story-3"><span class="src-num">03</span><a href="https://www.bbc.co.uk/news/articles/cmkggry0lkxgo" target="_blank" rel="noopener noreferrer">Analysis: Trump reignites Iran war and readies for fight with Congress</a> <span class="src-outlet">&mdash; BBC News</span></li><li data-src-item="global-story-4"><span class="src-num">04</span><a href="https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks" target="_blank" rel="noopener noreferrer">London offers &#x27;message of togetherness&#x27; as world welcomes in new year</a> <span class="src-outlet">&mdash; The Guardian</span></li><li data-src-item="global-story-5"><span class="src-num">05</span><a href="https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31" target="_blank" rel="noopener noreferrer">Colombia&#x27;s president says strike on drug trafficking group kills 31</a> <span class="src-outlet">&mdash; Al Jazeera</span></li>
   </ol>
 </div>
 <div class="source-group">
-  <h3>Hong Kong</h3>
+  <h3 data-src-group="hong-kong">Hong Kong</h3>
   <ol>
-    <li><span class="src-num">01</span><a href="https://news.rthk.hk/rthk/en/component/k2/1883677-20270101.htm" target="_blank" rel="noopener noreferrer">Utility fees and fares climb as New Year rolls in</a> <span class="src-outlet">&mdash; RTHK News</span></li><li><span class="src-num">02</span><a href="https://www.scmp.com/news/hong-kong/health-environment/article/3380074/hong-kongs-2026-mean-temperature-248-degrees-ties-2024-warmest-year-record" target="_blank" rel="noopener noreferrer">Hong Kong&#x27;s 2026 mean temperature of 24.8 degrees ties 2024 as warmest year on record</a> <span class="src-outlet">&mdash; South China Morning Post</span></li><li><span class="src-num">03</span><a href="https://news.rthk.hk/rthk/en/component/k2/1883665-20270101.htm" target="_blank" rel="noopener noreferrer">Happy trails as New Year break begins for mainland</a> <span class="src-outlet">&mdash; RTHK News</span></li><li><span class="src-num">04</span><a href="https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed" target="_blank" rel="noopener noreferrer">New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed</a> <span class="src-outlet">&mdash; South China Morning Post</span></li><li><span class="src-num">05</span><a href="https://hongkongfp.com/2027/01/01/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability/" target="_blank" rel="noopener noreferrer">Xi says &#x27;historic&#x27; meeting with Trump, Putin positive for global stability</a> <span class="src-outlet">&mdash; Hong Kong Free Press</span></li>
+    <li data-src-item="hong-kong-story-1"><span class="src-num">01</span><a href="https://news.rthk.hk/rthk/en/component/k2/1883771-20270102.htm" target="_blank" rel="noopener noreferrer">Subsidised drugs&#x27; list hits 151 of 400 targeted</a> <span class="src-outlet">&mdash; RTHK News</span></li><li data-src-item="hong-kong-story-2"><span class="src-num">02</span><a href="https://www.scmp.com/news/hong-kong/health-environment/article/3380124/incoming-baptist-university-president-pledges-open-dialogue-and-transparency" target="_blank" rel="noopener noreferrer">Incoming Baptist University president pledges open dialogue and transparency</a> <span class="src-outlet">&mdash; South China Morning Post</span></li><li data-src-item="hong-kong-story-3"><span class="src-num">03</span><a href="https://news.rthk.hk/rthk/en/component/k2/1883759-20270102.htm" target="_blank" rel="noopener noreferrer">Hotel, catering, tourism hopes up for Lunar New Year</a> <span class="src-outlet">&mdash; RTHK News</span></li><li data-src-item="hong-kong-story-4"><span class="src-num">04</span><a href="https://www.scmp.com/news/hong-kong/article/3380123/police-investigate-fatal-accident-cyclist-58-hong-kong-island" target="_blank" rel="noopener noreferrer">Police investigate fatal accident of cyclist, 58, on Hong Kong Island</a> <span class="src-outlet">&mdash; South China Morning Post</span></li><li data-src-item="hong-kong-story-5"><span class="src-num">05</span><a href="https://hongkongfp.com/2027/01/02/china-court-declares-main-evergrande-property-unit-bankrupt/" target="_blank" rel="noopener noreferrer">China court declares main Evergrande property unit bankrupt</a> <span class="src-outlet">&mdash; Hong Kong Free Press</span></li>
   </ol>
 </div>
     </aside>
 
     <footer class="site-footer">
-      <p>Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
+      <p id="site-footer-text">Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.</p>
     </footer>
   </div>
 
+  <script id="briefing-i18n" type="application/json">{"en": {"html_lang": "en-GB", "page_title": "Morning News Briefing — Saturday, 2 January 2027", "nav_brand": "Morning Briefing", "nav_sources": "Sources", "edition_meta": "Morning Edition · 02 January 2027 · Updated 10:16 GMT", "edge_tip": "Edge shortcut:", "masthead_title": "Good morning. Here is your news briefing for Saturday, 2 January 2027.", "masthead_lead": "Today's edition brings you the top five stories from the United Kingdom, the top five global stories, and the top five stories from Hong Kong. Listening time is about 9 minutes.", "stat_stories": "15 stories", "stat_listen": "About 9 min listen", "stat_schedule": "Updated daily at 05:00 UK time", "sign_off": "That concludes your morning news briefing for Saturday, 2 January 2027. All original reporting links are listed below for further reading. Wishing you a calm and productive day.", "sources_heading": "Sources & Original Articles", "sources_note": "All reporting links from today's edition are collected here so your listening session stays uninterrupted.", "footer": "Compiled automatically at 05:00 Europe/London from public RSS feeds of The Guardian, BBC News, Sky News, Al Jazeera, RTHK News, South China Morning Post, and Hong Kong Free Press. All stories are credited to their original publishers.", "btn_read": "Read aloud", "btn_pause": "Pause", "btn_resume": "Resume", "btn_listen": "Listen ▸", "btn_reading": "Reading…", "btn_open_src": "Open original article ↗", "status_ready": "Ready · 15 stories", "status_reading": "Reading", "status_paused": "Paused", "status_done": "Finished reading briefing", "label_intro": "Opening", "label_closing": "Closing", "sections": {"uk": {"short_label": "UK", "heading": "United Kingdom", "spoken_intro": "First, your top five stories from the United Kingdom."}, "global": {"short_label": "Global", "heading": "Global News", "spoken_intro": "Turning now to global news. Here are the top five international stories."}, "hong-kong": {"short_label": "Hong Kong", "heading": "Hong Kong", "spoken_intro": "Finally, your top five stories from Hong Kong."}}, "stories": {"uk-story-1": {"ordinal": "Story one. ", "headline": "Burnham urged Trump to consider 'alternatives' to Iran attacks in call.", "summary": "In call with US president, PM reiterated need for 'meaningful diplomacy', Downing Street spokesperson says. US and Israel attack Iran, latest updates. Andy Burnham attempted to persuade Donald Trump to consider \"alternatives\" to attacking Iran during a telephone call before renewed US military action in Iran. But the UK prime minister's appeal for \"restraint\" went unheeded, with the US president confirming on Saturday morning that joint action with Israel had resumed.", "credit": "Reported by The Guardian.", "source_title": "Burnham urged Trump to consider 'alternatives' to Iran attacks in call", "source_outlet": "The Guardian"}, "uk-story-2": {"ordinal": "Story two. ", "headline": "Nationwide lobbies UK to let building societies sell potentially risky products to businesses.", "summary": "Exclusive: Executives said being able to offer commodity hedging products would help level playing field with banks. Nationwide has been lobbying the government for changes to UK laws that would allow building societies to start selling potentially risky investment banking products to business customers. It is understood that executives have told officials that being able to offer commodity hedging products, which are typically sold by investment banks to protect businesses from price fluctuations, will help level the playing field against UK bank rivals.", "credit": "Reported by The Guardian.", "source_title": "Nationwide lobbies UK to let building societies sell potentially risky products to businesses", "source_outlet": "The Guardian"}, "uk-story-3": {"ordinal": "Story three. ", "headline": "Storm Eric brings snow and ice for parts of the UK.", "summary": "Storm Eric is bringing snow, ice and strong winds, with weather warnings in place for parts of the UK into the weekend. The Met Office yellow warnings for ice have been in place across parts of the UK since Friday afternoon and end later on Saturday morning. Temperatures dropped as low as -5 or -6C (23 or 21F) in rural parts of northern England and Scotland overnight into Saturday, the Met Office said. There are amber and yellow cold health alerts in England until Monday.", "credit": "Reported by BBC News.", "source_title": "Storm Eric brings snow and ice for parts of the UK", "source_outlet": "BBC News"}, "uk-story-4": {"ordinal": "Story four. ", "headline": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'.", "summary": "Watch: Former foreign secretary tells BBC Radio 4's Today programme there are \"no guardrails around the power of the most powerful\" Former Foreign Secretary David Miliband has said 2027 is \"shaping up to be a year of living dangerously\". Speaking in an interview with BBC Radio 4's Today programme recorded before Friday's US-Israeli strikes on Iran, Miliband said \"no-one is really in charge\" and \"a world without policemen is a very dangerous world\".", "credit": "Reported by BBC News.", "source_title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'", "source_outlet": "BBC News"}, "uk-story-5": {"ordinal": "Story five. ", "headline": "Rich countries holding up global treaty to tax oil and gas profits, Greenpeace says.", "summary": "UN framework aims to generate billions of dollars a year for poor and vulnerable communities hit by the climate crisis. A global tax treaty that could force fossil fuel companies to pay for their damage to the climate is being held up by rows over existing tax arrangements among leading countries, the Guardian has learned.", "credit": "Reported by The Guardian.", "source_title": "Rich countries holding up global treaty to tax oil and gas profits, Greenpeace says", "source_outlet": "The Guardian"}, "global-story-1": {"ordinal": "Story one. ", "headline": "DR Congo agrees one-month 'humanitarian' ceasefire with rebel groups.", "summary": "Agreement covers areas of country's east where conflict has made it harder to contain deadly outbreak of Ebola. The Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country's east, where conflict has made it harder to contain an outbreak of Ebola. The ceasefire, described as a \"humanitarian pause\", between the government and the Front for the Refoundation of the Nation (FRN), a rebel alliance, came into force late on Thursday and covers areas of North Kivu and South Kivu provinces.", "credit": "Reported by The Guardian.", "source_title": "DR Congo agrees one-month 'humanitarian' ceasefire with rebel groups", "source_outlet": "The Guardian"}, "global-story-2": {"ordinal": "Story two. ", "headline": "What we know about US and Israel's latest strikes on Iran.", "summary": "The US and Israel have launched a series of strikes on Iran, reigniting the war that began last February, with Tehran responding by attacking countries across the Middle East. Explosions were heard in capital Tehran and across the country as US President Donald Trump confirmed a \"missile, aerial, and drone attack\" on Iran, while the Israel Defense Forces (IDF) said targets had included \"military commanders, missile launch sites, and aerial defense systems in central and western Iran\". Iranian leaders have vowed a \"crushing\" response.", "credit": "Reported by BBC News.", "source_title": "What we know about US and Israel's latest strikes on Iran", "source_outlet": "BBC News"}, "global-story-3": {"ordinal": "Story three. ", "headline": "Analysis: Trump reignites Iran war and readies for fight with Congress.", "summary": "American voters had given his Republican Party a sweeping rebuke, and polls indicated that the economic costs of the Iran War - namely rising fuel prices - were a major reason why. I don't think there's any reason to.\" As always with a Trump presidency, much can change in a short amount of time. At some point recently, he appears to have reversed course - culminating in a series of meetings with top military advisers and these major New Year's Day missile and drone strikes.", "credit": "Reported by BBC News.", "source_title": "Analysis: Trump reignites Iran war and readies for fight with Congress", "source_outlet": "BBC News"}, "global-story-4": {"ordinal": "Story four. ", "headline": "London offers 'message of togetherness' as world welcomes in new year.", "summary": "Sadiq Khan offers apparent riposte to city's critics in display that included 'critical warning' from David Attenborough. London's annual new year fireworks display were intended to be a \"powerful message of togetherness\", according to the office of its mayor, Sadiq Khan, in an apparent riposte to critics of the city including Donald Trump. \"London is for everyone. Come and see for yourself,\" said a voiceover from Khan, whose office is spending 7 million pounds on a campaign to challenge disinformation about the capital promoted by the US president and others.", "credit": "Reported by The Guardian.", "source_title": "London offers 'message of togetherness' as world welcomes in new year", "source_outlet": "The Guardian"}, "global-story-5": {"ordinal": "Story five. ", "headline": "Colombia's president says strike on drug trafficking group kills 31.", "summary": "In a post on X, Abelardo De la Espriella said Friday's air force and army operation targeted the \"Conquistadores de la Sierra Nevada\" group. Two people were captured and 24 guns seized in the northern La Guajira department. Authorities are still identifying bodies and have not said whether the leader of the group, Fredy Castillo, is among the dead. Since taking office in early August, De la Espriella has announced the halting of talks with armed groups and ramped up military operations.", "credit": "Reported by Al Jazeera.", "source_title": "Colombia's president says strike on drug trafficking group kills 31", "source_outlet": "Al Jazeera"}, "hong-kong-story-1": {"ordinal": "Story one. ", "headline": "Subsidised drugs' list hits 151 of 400 targeted.", "summary": "Hong Kong's Community Drug Formulary has been operating smoothly since its launch on Wednesday and now covers 151 medications, according to Cheung Wai-lun, director of the Health Bureau's Strategic Purchasing Office. The subsidised drug list allows private family doctors under the Primary Healthcare Co-care Network to prescribe listed medications to about 70,000 patients in the treatment phase, offering a heavily subsidised option for both existing chronic-care treatments and newly added drugs. Speaking on an RTHK programme on Saturday, Cheung said he expects the list to include 200 to 400 medications in the long run.", "credit": "Reported by RTHK News.", "source_title": "Subsidised drugs' list hits 151 of 400 targeted", "source_outlet": "RTHK News"}, "hong-kong-story-2": {"ordinal": "Story two. ", "headline": "Incoming Baptist University president pledges open dialogue and transparency.", "summary": "Hong Kong's Baptist University's incoming president has pledged to keep his door open and maintain dialogue with stakeholders to avoid any perception that decisions are made behind closed doors. Francis Chan Ka-leung, the university's next president and vice-chancellor, made the pledge on Saturday when asked whether he would maintain dialogue with students and staff who frequently expressed views on university policies.", "credit": "Reported by South China Morning Post.", "source_title": "Incoming Baptist University president pledges open dialogue and transparency", "source_outlet": "South China Morning Post"}, "hong-kong-story-3": {"ordinal": "Story three. ", "headline": "Hotel, catering, tourism hopes up for Lunar New Year.", "summary": "Tourism and catering leaders expect an uptick in business in the coming Lunar New Year period, following promising turnover during the Christmas and New Year holidays that saw hotels report near 90 percent occupancy rates. Speaking on Commercial Radio on Saturday, lawmaker and Miramar Group chief operating officer Alan Chan said he expects stronger hotel bookings over the Lunar New Year, noting that with the holiday beginning on a weekend, more mainlanders are likely to opt for short-haul stays. \"During these few days, room rates will definitely be high and good,\" he said.", "credit": "Reported by RTHK News.", "source_title": "Hotel, catering, tourism hopes up for Lunar New Year", "source_outlet": "RTHK News"}, "hong-kong-story-4": {"ordinal": "Story four. ", "headline": "Police investigate fatal accident of cyclist, 58, on Hong Kong Island.", "summary": "Police are investigating a fatal cycling accident involving a 58-year-old man in the south of Hong Kong Island. The force said on Saturday that the man was riding northbound along Shek O Road at 12.27 p.m. when he lost control and crashed into a slope. The man suffered a head injury and was rushed to Pamela Youde Nethersole Eastern Hospital in Chai Wan in an unconscious state. He was certified dead at 1.44 p.m. Police said an investigation was under way by the special investigation team of traffic,.", "credit": "Reported by South China Morning Post.", "source_title": "Police investigate fatal accident of cyclist, 58, on Hong Kong Island", "source_outlet": "South China Morning Post"}, "hong-kong-story-5": {"ordinal": "Story five. ", "headline": "China court declares main Evergrande property unit bankrupt.", "summary": "A Chinese court has declared bankrupt the main property unit of Evergrande Group, a significant though widely expected development for the firm that became a symbol of the domestic industry's entrenched woes.", "credit": "Reported by Hong Kong Free Press.", "source_title": "China court declares main Evergrande property unit bankrupt", "source_outlet": "Hong Kong Free Press"}}}, "yue": {"html_lang": "zh-HK", "page_title": "早晨新聞簡報 — 2027年1月2日，星期六", "nav_brand": "早晨新聞簡報", "nav_sources": "原文連結", "edition_meta": "早晨版 · 2027年1月2日 · 更新於 10:16 GMT", "edge_tip": "Edge 快捷鍵：", "masthead_title": "早晨，以下係 2027年1月2日，星期六 嘅新聞簡報。", "masthead_lead": "今日為你報道英國、全球同香港各五則重點新聞，成節大約需要 9 分鐘。", "stat_stories": "共 15 則新聞", "stat_listen": "大約 9 分鐘", "stat_schedule": "每日英國時間 05:00 更新", "sign_off": "以上係 2027年1月2日，星期六 嘅早晨新聞簡報。所有原文連結已列於頁面下方，方便你隨時查閱。祝你有美好嘅一日。", "sources_heading": "新聞來源及原文連結", "sources_note": "今日所有報道嘅原文連結都集中喺呢度，方便你專心收聽。", "footer": "每日英國時間 05:00 自動整理自《衛報》、BBC新聞、天空新聞、半島電視台、香港電台、《南華早報》及《香港自由新聞》公開 RSS 來源；廣東話版本由自動翻譯生成並作本地用詞校對，所有內容版權歸原出版機構所有。", "btn_read": "朗讀新聞", "btn_pause": "暫停", "btn_resume": "繼續", "btn_listen": "收聽 ▸", "btn_reading": "朗讀緊…", "btn_open_src": "閱讀原文 ↗", "status_ready": "準備好 · 15 則新聞", "status_reading": "朗讀緊", "status_paused": "已暫停", "status_done": "新聞簡報已讀完", "label_intro": "開場", "label_closing": "結尾", "sections": {"uk": {"short_label": "英國", "heading": "英國新聞", "spoken_intro": "首先，為你報道五則英國重點新聞。"}, "global": {"short_label": "全球", "heading": "全球新聞", "spoken_intro": "跟住係國際新聞，以下係五則全球重點消息。"}, "hong-kong": {"short_label": "香港", "heading": "香港新聞", "spoken_intro": "最後，為你報道五則香港本地新聞。"}}, "stories": {"uk-story-1": {"ordinal": "第一則新聞。", "headline": "伯恩姆敦促特朗普考慮「替代方案」去對付伊朗嘅襲擊。", "summary": "唐寧街發言人話，喺同美國總統嘅電話中，首相重申需要「有意義嘅外交」。美國同以色列攻擊伊朗，最新消息。美國喺伊朗重新採取軍事行動之前，安迪 · 伯恩姆喺電話中試圖說服當勞侵考慮攻擊伊朗嘅「替代方案」。但英國首相呼籲「克制」並未得到理會，美國總統星期六上午證實，已經恢復同以色列嘅聯合行動。", "credit": "由衛報報道。", "source_title": "伯恩姆敦促特朗普考慮「替代方案」去對付伊朗嘅襲擊", "source_outlet": "衛報"}, "uk-story-2": {"ordinal": "第二則新聞。", "headline": "全國游說英國，畀建築社會向企業出售潛在有風險嘅產品。", "summary": "獨家：高層話能夠提供商品對沖產品會有助同銀行公平競爭。Nationwide 一直游說政府改變英國法律，讓建築社會開始向商業客戶出售潛在風險嘅投資銀行產品。據悉，高層同官員講，能夠提供商品對沖產品，呢啲產品通常係由投資銀行出售，以保護企業免受價格波動嘅影響，將會有助於同英國銀行競爭對手平衡競爭環境。", "credit": "由衛報報道。", "source_title": "全國游說英國，畀建築社會向企業出售潛在有風險嘅產品", "source_outlet": "衛報"}, "uk-story-3": {"ordinal": "第三則新聞。", "headline": "風暴埃里克為英國部分地區帶嚟雪同冰。", "summary": "風暴埃里克帶嚟雪、冰同強風，英國部分地區嘅天氣警告會喺週末生效。英國氣象局嘅冰黃色警告由星期五下晝開始，一直喺星期六朝早結束。氣象局話，英格蘭同蘇格蘭北部嘅農村地區嘅氣溫喺星期六晚間降到 -5或 -6攝氏度（23度或21華氏度）。英國有琥珀色同黃色感冒健康警報，直至星期一為止。", "credit": "由BBC新聞報道。", "source_title": "風暴埃里克為英國部分地區帶嚟雪同冰", "source_outlet": "BBC新聞"}, "uk-story-4": {"ordinal": "第四則新聞。", "headline": "大衛 · 米利班德警告 2027 年對世界嚟講係「危險」嘅，因為「冇人真正負責」。", "summary": "睇：前外交部長同 BBC 電台4台嘅今日節目講，「最有權力嘅人嘅權力係冇擋板」嘅，前外交部長大衛 · 米利班德話2027年「將會成為危險生活嘅一年」。米利班德喺星期五美以對伊朗襲擊前錄製嘅 BBC 電台四台今日節目嘅訪問中表示，「冇人真正負責」同埋「一個冇警察嘅世界係一個非常危險嘅世界」。", "credit": "由BBC新聞報道。", "source_title": "大衛 · 米利班德警告 2027 年對世界嚟講係「危險」嘅，因為「冇人真正負責」", "source_outlet": "BBC新聞"}, "uk-story-5": {"ordinal": "第五則新聞。", "headline": "綠色和平組織話，富裕國家持有全球條約，對石油同天然氣利潤徵稅。", "summary": "聯合國框架旨在每年為受氣候危機影響嘅貧窮同弱勢社區產生幾十億美元。《卫报》獲悉，一項可能迫使化石燃料公司為佢哋對氣候嘅損害付出代價嘅全球稅務條約正因為領先國家之間嘅現有稅務安排而發生爭執。", "credit": "由衛報報道。", "source_title": "綠色和平組織話，富裕國家持有全球條約，對石油同天然氣利潤徵稅", "source_outlet": "衛報"}, "global-story-1": {"ordinal": "第一則新聞。", "headline": "剛果民主共和國同意同反抗組織進行一個月嘅「人道主義」停火。", "summary": "協議涵蓋咗該國東部嘅地區，呢啲地區嘅衝突令到遏制致命嘅埃博拉疫情更加難。剛果民主共和國政府同反抗團體同意喺該國東部停火一個月，因為嗰度嘅衝突令到遏制埃博拉疫情嘅爆發更加困難。政府同反抗聯盟「國家重建陣線」（ FRN ）之間嘅停火，被形容為「人道主義暫停」，喺星期四晚生效，覆蓋北基伍省同南基伍省嘅地區。", "credit": "由衛報報道。", "source_title": "剛果民主共和國同意同反抗組織進行一個月嘅「人道主義」停火", "source_outlet": "衛報"}, "global-story-2": {"ordinal": "第二則新聞。", "headline": "我哋對美國同以色列最新對伊朗嘅襲擊嘅認識。", "summary": "美國同以色列對伊朗發動咗一連串嘅襲擊，重新點燃咗去年二月開始嘅戰爭，德黑蘭作出回應，攻擊中東各地嘅國家。美國總統特朗普證實對伊朗進行「導彈、空中和無人機襲擊」 , 首都德黑蘭和全國各地都聽到爆炸聲，而以色列國防部隊 ( IDF ) 表示，目標包括「伊朗中部和西部嘅軍事指揮官、導彈發射場和空中防禦系統」。伊朗領導人發誓會作出「壓倒性」嘅回應。", "credit": "由BBC新聞報道。", "source_title": "我哋對美國同以色列最新對伊朗嘅襲擊嘅認識", "source_outlet": "BBC新聞"}, "global-story-3": {"ordinal": "第三則新聞。", "headline": "分析：特朗普重燃伊朗戰爭，準備同國會打仗。", "summary": "美國選民曾經對佢嘅共和黨進行咗嚴厲嘅譴責，而民調指出，伊朗戰爭嘅經濟成本 —— 即係燃料價格上升 —— 係一個主要原因。「我覺得冇理由咁做。」一如既往，喺特朗普做總統嘅時候，好多嘢都可以喺短時間內改變。最近喺某個時候，佢似乎已經逆轉咗路線 —— 最高點係同頂尖軍事顧問嘅一連串會議，同埋呢啲重大嘅新年導彈同無人機襲擊。", "credit": "由BBC新聞報道。", "source_title": "分析：特朗普重燃伊朗戰爭，準備同國會打仗", "source_outlet": "BBC新聞"}, "global-story-4": {"ordinal": "第四則新聞。", "headline": "倫敦喺新一年迎接世界嘅時候，提供「團結嘅訊息」。", "summary": "薩迪克汗向展示中嘅城市批評者提供咗明顯嘅報復，當中包括大衛 · 阿滕伯勒嘅「批判性警告」。根據倫敦市長薩迪克 · 汗嘅辦公室，倫敦每年嘅新年煙花表演係旨在成為一個「強大嘅團結訊息」，呢個係對包括特朗普喺內嘅批評呢個城市嘅批評者嘅明顯回應。「倫敦係所有人嘅選擇，你自己嚟睇下啦。」汗嘅配音員話，佢嘅辦公室正花費 700 萬英鎊喺一個挑戰美國總統同其他人推動嘅有關首都嘅虛假資訊嘅競選活動。", "credit": "由衛報報道。", "source_title": "倫敦喺新一年迎接世界嘅時候，提供「團結嘅訊息」", "source_outlet": "衛報"}, "global-story-5": {"ordinal": "第五則新聞。", "headline": "哥倫比亞總統話對販毒集團嘅罷工造成31人死亡。", "summary": "阿貝拉多 · 德拉 · 埃斯普里埃拉喺 X 嘅一個帖子入面話，星期五嘅空軍同陸軍行動係針對「內华達山脈征服者」組織。喺北部嘅拉瓜希拉省有兩個人被捕，同埋24支槍。當局仍然識別緊屍體，亦都冇講過呢個組織嘅領袖弗雷迪 · 卡斯蒂略係咪喺死者當中。自8月初上任後，德拉埃斯普里埃拉宣布停止同武裝團體嘅談判，並加強軍事行動。", "credit": "由半島電視台報道。", "source_title": "哥倫比亞總統話對販毒集團嘅罷工造成31人死亡", "source_outlet": "半島電視台"}, "hong-kong-story-1": {"ordinal": "第一則新聞。", "headline": "補貼藥物嘅名單係400種目標中嘅151種。", "summary": "衛生局策略採購辦公室主任張偉倫指出，香港社區藥物配方自星期三推出以來運作順利，現時涵蓋 151 種藥物。補助藥物清單畀初級醫療共同護理網絡下嘅私人家庭醫生可以為大約7萬名喺治療階段嘅病人開列出嚟嘅藥物，為現有嘅慢性護理治療同新加入嘅藥物提供大量補助嘅選擇。張偉哲星期六喺香港電台節目上講，佢預計長遠嚟講，呢個名單會包括 200 至 400 種藥物。", "credit": "由香港電台報道。", "source_title": "補貼藥物嘅名單係400種目標中嘅151種", "source_outlet": "香港電台"}, "hong-kong-story-2": {"ordinal": "第二則新聞。", "headline": "即將上任嘅浸信會大學校長承諾開放對話同透明度。", "summary": "香港浸會大學嘅新任校長承諾會保持開放，同利益相關者保持對話，以避免任何人認為決定係閉門作出。大學下一任校長兼副校長陳嘉良（ Francis Chan Ka-liang ）星期六被問到會唔會同經常對大學政策表達意見嘅學生同教職員保持對話，佢就作出呢個承諾。", "credit": "由南華早報報道。", "source_title": "即將上任嘅浸信會大學校長承諾開放對話同透明度", "source_outlet": "南華早報"}, "hong-kong-story-3": {"ordinal": "第三則新聞。", "headline": "酒店、餐飲、旅遊都有望農曆新年。", "summary": "旅遊業同餐飲業嘅領導者預計，喺聖誕節同新年假期期間，酒店嘅入住率接近90%，所以喺嚟緊嘅農曆新年期間生意會有上升。立法會議員兼美麗華集團營運總監陳艾倫（ Alan ）星期六喺商業電台發表演講時表示，預計農曆新年酒店預訂量會更加強勁，並指出隨住假期喺週末開始，更多內地人可能會選擇短途住宿。「呢幾日，房價絕對會高同好，」佢話。", "credit": "由香港電台報道。", "source_title": "酒店、餐飲、旅遊都有望農曆新年", "source_outlet": "香港電台"}, "hong-kong-story-4": {"ordinal": "第四則新聞。", "headline": "警方調查港島一名 58 歲單車手致命意外。", "summary": "警方調查港島南發生一宗致命單車意外，涉及一名 58 歲男子。警方星期六表示，男子於下午 12 時 27 分沿石澳道北行，騎到單車，單車撞到單車，單車撞到單車，單車撞到單車，單車撞到單車，單車撞到單車，單車撞到單車。當佢失去控制，撞上斜坡嘅時候。男子頭部受傷，昏迷被送往柴灣 Pamela Youde Nethersole 東區醫院治理。佢喺下晝一點四點被證明死咗。警方表示，交通特別調查隊正進行調查，...", "credit": "由南華早報報道。", "source_title": "警方調查港島一名 58 歲單車手致命意外", "source_outlet": "南華早報"}, "hong-kong-story-5": {"ordinal": "第五則新聞。", "headline": "中國法院宣布恒大主要物業單位破產。", "summary": "中國法院宣布恆大集團嘅主要物業單位破產，呢個對呢間公司嚟講係一個重大嘅發展，但係亦係廣泛預期嘅，亦成為咗國內行業根深蒂固嘅災難嘅象徵。", "credit": "由香港自由新聞報道。", "source_title": "中國法院宣布恒大主要物業單位破產", "source_outlet": "香港自由新聞"}}}}</script>
   <script>
 (function () {
   "use strict";
@@ -1034,37 +1095,94 @@ a:focus-visible {
   var rateSelect = document.getElementById("reader-rate");
   var voiceSelect = document.getElementById("reader-voice");
   var statusEl = document.getElementById("reader-status");
-  var unsupportedEl = document.getElementById("reader-unsupported");
+  var noteEl = document.getElementById("reader-note");
+  var langButtons = document.querySelectorAll(".lang-btn");
 
   if (!bar || !toggleBtn) return;
 
-  if (!supportsSpeech) {
-    if (unsupportedEl) unsupportedEl.hidden = false;
-    toggleBtn.disabled = true;
-    if (rateSelect) rateSelect.disabled = true;
-    if (voiceSelect) voiceSelect.disabled = true;
-    return;
+  var i18nData = null;
+  var i18nEl = document.getElementById("briefing-i18n");
+  if (i18nEl) {
+    try {
+      i18nData = JSON.parse(i18nEl.textContent || "{}");
+    } catch (err) {
+      i18nData = null;
+    }
   }
 
   var state = {
+    lang: "en",
     segments: [],
     currentIndex: -1,
     speaking: false,
     paused: false,
     runId: 0,
     keepAliveTimer: null,
-    voices: []
+    voices: [],
+    hasCantoneseVoice: true
   };
+
+  function getPack() {
+    if (!i18nData) return null;
+    return i18nData[state.lang] || i18nData.en || null;
+  }
 
   function cleanText(raw) {
     return (raw || "").replace(/\s+/g, " ").trim();
+  }
+
+  function setSvgVisible(el, visible) {
+    if (!el) return;
+    if (visible) {
+      el.removeAttribute("hidden");
+    } else {
+      el.setAttribute("hidden", "");
+    }
+  }
+
+  function showNote(msg) {
+    if (!noteEl) return;
+    if (!msg) {
+      noteEl.textContent = "";
+      noteEl.setAttribute("hidden", "");
+    } else {
+      noteEl.textContent = msg;
+      noteEl.removeAttribute("hidden");
+    }
   }
 
   function splitIntoChunks(text) {
     var cleaned = cleanText(text);
     if (!cleaned) return [];
 
-    // Protect common abbreviations before splitting on sentence boundaries
+    if (state.lang === "yue") {
+      // Split Cantonese / Traditional Chinese on CJK sentence and clause punctuation
+      var zhParts = cleaned.match(/[^。！？.!?]+[。！？.!?]+|[^。！？.!?]+$/g) || [cleaned];
+      var zhChunks = [];
+      for (var z = 0; z < zhParts.length; z++) {
+        var zp = cleanText(zhParts[z]);
+        if (!zp) continue;
+        if (zp.length <= 120) {
+          zhChunks.push(zp);
+        } else {
+          var subZh = zp.split(/(?<=[，；：、,;:])/);
+          var zBuf = "";
+          for (var zs = 0; zs < subZh.length; zs++) {
+            var part = subZh[zs];
+            if (zBuf && (zBuf.length + part.length) > 120) {
+              zhChunks.push(cleanText(zBuf));
+              zBuf = part;
+            } else {
+              zBuf += part;
+            }
+          }
+          if (zBuf) zhChunks.push(cleanText(zBuf));
+        }
+      }
+      return zhChunks;
+    }
+
+    // English sentence chunking (protects common abbreviations)
     var protectedText = cleaned;
     var abbrevs = ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "St.", "Gen.", "Rep.", "Sen.", "U.S.", "U.K.", "E.U.", "a.m.", "p.m.", "e.g.", "i.e.", "vs."];
     for (var i = 0; i < abbrevs.length; i++) {
@@ -1077,7 +1195,6 @@ a:focus-visible {
     for (var j = 0; j < parts.length; j++) {
       var piece = cleanText(parts[j].replace(/\u0000/g, "."));
       if (!piece) continue;
-      // Keep chunks modest (~220 chars) to avoid Chromium's long-utterance cutoff
       if (piece.length <= 240) {
         chunks.push(piece);
       } else {
@@ -1098,8 +1215,93 @@ a:focus-visible {
     return chunks;
   }
 
+  function applyLanguageToDom(lang) {
+    if (!i18nData || !i18nData[lang]) return;
+    var p = i18nData[lang];
+
+    document.documentElement.lang = p.html_lang || (lang === "yue" ? "zh-HK" : "en-GB");
+    document.title = p.page_title || document.title;
+
+    var setText = function (id, val) {
+      var el = document.getElementById(id);
+      if (el && typeof val === "string") el.textContent = val;
+    };
+
+    setText("nav-brand", p.nav_brand);
+    setText("nav-sources", p.nav_sources);
+    setText("edition-meta-text", p.edition_meta);
+    setText("edge-tip-label", p.edge_tip);
+    setText("masthead-title", p.masthead_title);
+    setText("masthead-lead", p.masthead_lead);
+    setText("stat-stories", p.stat_stories);
+    setText("stat-listen", p.stat_listen);
+    setText("stat-schedule", p.stat_schedule);
+    setText("sign-off-text", p.sign_off);
+    setText("sources-heading", p.sources_heading);
+    setText("sources-note", p.sources_note);
+    setText("site-footer-text", p.footer);
+
+    // Sections
+    if (p.sections) {
+      var secIds = Object.keys(p.sections);
+      for (var i = 0; i < secIds.length; i++) {
+        var sid = secIds[i];
+        var sc = p.sections[sid];
+        var navLink = document.querySelector('[data-sec-nav="' + sid + '"]');
+        if (navLink) navLink.textContent = sc.short_label;
+        var kicker = document.querySelector('[data-sec-kicker="' + sid + '"]');
+        if (kicker) kicker.textContent = sc.heading;
+        var intro = document.querySelector('[data-sec-intro="' + sid + '"]');
+        if (intro) intro.textContent = sc.spoken_intro;
+        var srcGroup = document.querySelector('[data-src-group="' + sid + '"]');
+        if (srcGroup) srcGroup.textContent = sc.heading;
+      }
+    }
+
+    // Stories
+    if (p.stories) {
+      var storyIds = Object.keys(p.stories);
+      for (var j = 0; j < storyIds.length; j++) {
+        var stId = storyIds[j];
+        var st = p.stories[stId];
+        var art = document.getElementById(stId);
+        if (art) {
+          var ordEl = art.querySelector(".story-ordinal");
+          if (ordEl) ordEl.textContent = st.ordinal;
+          var titleEl = art.querySelector(".story-title-text");
+          if (titleEl) titleEl.textContent = st.headline;
+          var sumEl = art.querySelector(".story-summary-text");
+          if (sumEl) sumEl.textContent = st.summary;
+          var credEl = art.querySelector(".story-credit");
+          if (credEl) credEl.textContent = st.credit;
+          var listenBtn = art.querySelector(".story-listen");
+          if (listenBtn && !listenBtn.classList.contains("is-active")) {
+            listenBtn.textContent = p.btn_listen;
+          }
+          var extLink = art.querySelector(".story-ext");
+          if (extLink) extLink.textContent = p.btn_open_src;
+        }
+        var srcLi = document.querySelector('[data-src-item="' + stId + '"]');
+        if (srcLi) {
+          var srcA = srcLi.querySelector("a");
+          if (srcA) srcA.textContent = st.source_title;
+          var srcOut = srcLi.querySelector(".src-outlet");
+          if (srcOut) srcOut.textContent = "\u2014 " + st.source_outlet;
+        }
+      }
+    }
+
+    for (var b = 0; b < langButtons.length; b++) {
+      var btn = langButtons[b];
+      var isSel = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", isSel);
+      btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+    }
+  }
+
   function buildSegments() {
     var segs = [];
+    var pack = getPack();
 
     var masthead = document.querySelector(".masthead");
     if (masthead) {
@@ -1111,7 +1313,7 @@ a:focus-visible {
       if (introChunks.length) {
         segs.push({
           id: "intro",
-          label: "Opening",
+          label: pack ? pack.label_intro : "Opening",
           el: masthead,
           chunks: introChunks,
           isStory: false
@@ -1141,7 +1343,6 @@ a:focus-visible {
         var h3 = art.querySelector(".story-headline");
         var body = art.querySelector(".story-body");
 
-        // Read clean spoken headline without visual numeric badge ("01")
         var headlineClone = h3 ? h3.cloneNode(true) : null;
         if (headlineClone) {
           var marker = headlineClone.querySelector(".story-marker");
@@ -1157,7 +1358,7 @@ a:focus-visible {
         if (storyChunks.length) {
           segs.push({
             id: art.id,
-            label: secName + " · " + (a + 1) + " of " + articles.length,
+            label: secName + " · " + (a + 1) + "/" + articles.length,
             el: art,
             chunks: storyChunks,
             isStory: true
@@ -1172,7 +1373,7 @@ a:focus-visible {
       if (signOffChunks.length) {
         segs.push({
           id: "sign-off",
-          label: "Closing",
+          label: pack ? pack.label_closing : "Closing",
           el: signOff,
           chunks: signOffChunks,
           isStory: false
@@ -1183,50 +1384,78 @@ a:focus-visible {
     state.segments = segs;
   }
 
-  function scoreVoice(v) {
-    var lang = (v.lang || "").toLowerCase();
+  function isCantoneseVoice(v) {
+    var lang = (v.lang || "").toLowerCase().replace("_", "-");
     var name = (v.name || "").toLowerCase();
-    var score = 0;
+    return (
+      lang === "zh-hk" ||
+      lang.indexOf("yue") === 0 ||
+      lang.indexOf("zh-hk") === 0 ||
+      /cantonese|hong kong|hiumaan|hiugaai|wanlung|sinji|sin-ji|tracy|danny|廣東話|粵語/.test(name)
+    );
+  }
 
-    if (lang === "en-gb") score += 40;
-    else if (lang.indexOf("en-gb") === 0 || lang.indexOf("en_gb") === 0) score += 38;
-    else if (lang === "en-hk") score += 30;
-    else if (lang === "en-us") score += 24;
-    else if (lang.indexOf("en") === 0) score += 18;
+  function scoreVoiceForLang(v, targetLang) {
+    var lang = (v.lang || "").toLowerCase().replace("_", "-");
+    var name = (v.name || "").toLowerCase();
+
+    if (targetLang === "yue") {
+      if (isCantoneseVoice(v)) {
+        var score = 100;
+        if (/natural|neural|online|enhanced|premium/.test(name)) score += 30;
+        if (/hiumaan|wanlung|hiugaai|sinji|sin-ji/.test(name)) score += 20;
+        if (/google/.test(name)) score += 10;
+        if (/microsoft/.test(name)) score += 8;
+        return score;
+      }
+      if (lang.indexOf("zh-tw") === 0) return 35;
+      if (lang.indexOf("zh") === 0) return 25;
+      return -1;
+    }
+
+    var enScore = 0;
+    if (lang === "en-gb") enScore += 40;
+    else if (lang.indexOf("en-gb") === 0) enScore += 38;
+    else if (lang === "en-hk") enScore += 30;
+    else if (lang === "en-us") enScore += 24;
+    else if (lang.indexOf("en") === 0) enScore += 18;
     else return -1;
 
-    if (/natural|neural|online|enhanced|premium/.test(name)) score += 25;
-    if (/libby|sonia|ryan|oliver|serena|daniel|kate|martha/.test(name)) score += 14;
-    if (/google uk english/.test(name)) score += 12;
-    if (/microsoft/.test(name)) score += 6;
-    if (/compact|espeak|festival/.test(name)) score -= 10;
-    return score;
+    if (/natural|neural|online|enhanced|premium/.test(name)) enScore += 25;
+    if (/libby|sonia|ryan|oliver|serena|daniel|kate|martha/.test(name)) enScore += 14;
+    if (/google uk english/.test(name)) enScore += 12;
+    if (/microsoft/.test(name)) enScore += 6;
+    if (/compact|espeak|festival/.test(name)) enScore -= 10;
+    return enScore;
   }
 
   function populateVoices() {
-    if (!voiceSelect) return;
+    if (!voiceSelect || !supportsSpeech) return;
     var all = synth.getVoices() || [];
-    var english = [];
+    var scored = [];
+    var foundCantonese = false;
+
     for (var i = 0; i < all.length; i++) {
-      var sc = scoreVoice(all[i]);
-      if (sc >= 0) {
-        english.push({ voice: all[i], score: sc });
-      }
+      if (state.lang === "yue" && isCantoneseVoice(all[i])) foundCantonese = true;
+      var sc = scoreVoiceForLang(all[i], state.lang);
+      if (sc >= 0) scored.push({ voice: all[i], score: sc });
     }
-    english.sort(function (a, b) {
+
+    scored.sort(function (a, b) {
       if (b.score !== a.score) return b.score - a.score;
       return a.voice.name.localeCompare(b.voice.name);
     });
 
-    // If a device exposes only non-English voices, keep all as fallback
-    var list = english.length ? english : all.map(function (v) { return { voice: v, score: 0 }; });
+    state.hasCantoneseVoice = state.lang !== "yue" || foundCantonese || all.length === 0;
+    var list = scored.length ? scored : all.map(function (v) { return { voice: v, score: 0 }; });
     state.voices = list.map(function (x) { return x.voice; });
 
+    var storageKey = "briefing-voice-" + state.lang;
     var prevSelected = "";
     try {
-      prevSelected = localStorage.getItem("briefing-voice-name") || voiceSelect.value || "";
+      prevSelected = localStorage.getItem(storageKey) || "";
     } catch (err) {
-      prevSelected = voiceSelect.value || "";
+      prevSelected = "";
     }
 
     voiceSelect.innerHTML = "";
@@ -1252,6 +1481,12 @@ a:focus-visible {
       voiceSelect.value = state.voices[0].name;
     }
     voiceSelect.disabled = state.voices.length === 0;
+
+    if (state.lang === "yue" && all.length > 0 && !foundCantonese) {
+      showNote("呢個瀏覽器未安裝廣東話語音（zh-HK）；建議用 Microsoft Edge 或 Safari 打開，即可用自然香港廣東話朗讀。");
+    } else {
+      showNote("");
+    }
   }
 
   function getSelectedVoice() {
@@ -1268,6 +1503,8 @@ a:focus-visible {
   }
 
   function clearHighlight() {
+    var pack = getPack();
+    var listenLabel = pack ? pack.btn_listen : "Listen \u25b8";
     var active = document.querySelectorAll(".is-reading");
     for (var i = 0; i < active.length; i++) {
       active[i].classList.remove("is-reading");
@@ -1275,11 +1512,13 @@ a:focus-visible {
     var activeStoryBtns = document.querySelectorAll(".story-listen.is-active");
     for (var j = 0; j < activeStoryBtns.length; j++) {
       activeStoryBtns[j].classList.remove("is-active");
-      activeStoryBtns[j].textContent = "Listen \u25b8";
+      activeStoryBtns[j].textContent = listenLabel;
     }
   }
 
   function highlightSegment(seg) {
+    var pack = getPack();
+    var readingLabel = pack ? pack.btn_reading : "Reading\u2026";
     clearHighlight();
     if (!seg || !seg.el) return;
     seg.el.classList.add("is-reading");
@@ -1287,7 +1526,7 @@ a:focus-visible {
       var storyBtn = seg.el.querySelector(".story-listen");
       if (storyBtn) {
         storyBtn.classList.add("is-active");
-        storyBtn.textContent = "Reading\u2026";
+        storyBtn.textContent = readingLabel;
       }
     }
     var rect = seg.el.getBoundingClientRect();
@@ -1302,48 +1541,40 @@ a:focus-visible {
   }
 
   function updateUI() {
+    var pack = getPack();
     var active = state.speaking || state.paused;
     bar.classList.toggle("is-active", active);
     stopBtn.disabled = !active;
     prevBtn.disabled = !active;
     nextBtn.disabled = !active;
 
-    function setSvgVisible(el, visible) {
-      if (!el) return;
-      if (visible) {
-        el.removeAttribute("hidden");
-      } else {
-        el.setAttribute("hidden", "");
-      }
-    }
-
     if (state.speaking && !state.paused) {
-      toggleLabel.textContent = "Pause";
+      toggleLabel.textContent = pack ? pack.btn_pause : "Pause";
       toggleBtn.setAttribute("aria-pressed", "true");
-      toggleBtn.setAttribute("aria-label", "Pause reading aloud");
+      toggleBtn.setAttribute("aria-label", pack ? pack.btn_pause : "Pause reading aloud");
       setSvgVisible(iconPlay, false);
       setSvgVisible(iconPause, true);
     } else if (state.paused) {
-      toggleLabel.textContent = "Resume";
+      toggleLabel.textContent = pack ? pack.btn_resume : "Resume";
       toggleBtn.setAttribute("aria-pressed", "false");
-      toggleBtn.setAttribute("aria-label", "Resume reading aloud");
+      toggleBtn.setAttribute("aria-label", pack ? pack.btn_resume : "Resume reading aloud");
       setSvgVisible(iconPlay, true);
       setSvgVisible(iconPause, false);
     } else {
-      toggleLabel.textContent = "Read aloud";
+      toggleLabel.textContent = pack ? pack.btn_read : "Read aloud";
       toggleBtn.setAttribute("aria-pressed", "false");
-      toggleBtn.setAttribute("aria-label", "Read this news briefing aloud");
+      toggleBtn.setAttribute("aria-label", pack ? pack.btn_read : "Read this news briefing aloud");
       setSvgVisible(iconPlay, true);
       setSvgVisible(iconPause, false);
     }
 
     if (!statusEl) return;
     if (active && state.segments[state.currentIndex]) {
-      var prefix = state.paused ? "Paused · " : "Reading · ";
-      statusEl.textContent = prefix + state.segments[state.currentIndex].label;
+      var prefix = state.paused ? (pack ? pack.status_paused : "Paused") : (pack ? pack.status_reading : "Reading");
+      statusEl.textContent = prefix + " · " + state.segments[state.currentIndex].label;
     } else {
       var totalStories = state.segments.filter(function (s) { return s.isStory; }).length;
-      statusEl.textContent = "Ready · " + totalStories + " stories";
+      statusEl.textContent = pack ? pack.status_ready : ("Ready · " + totalStories + " stories");
     }
   }
 
@@ -1356,7 +1587,6 @@ a:focus-visible {
 
   function startKeepAlive() {
     stopKeepAlive();
-    // Workaround for Chromium pausing speechSynthesis after ~15s on some platforms
     state.keepAliveTimer = setInterval(function () {
       if (state.speaking && !state.paused && synth.speaking && !synth.paused) {
         synth.pause();
@@ -1368,10 +1598,12 @@ a:focus-visible {
   function stopAll(keepStatus) {
     state.runId += 1;
     stopKeepAlive();
-    try {
-      synth.cancel();
-    } catch (err) {
-      // ignore cancellation quirks
+    if (supportsSpeech) {
+      try {
+        synth.cancel();
+      } catch (err) {
+        // ignore cancellation quirks
+      }
     }
     state.speaking = false;
     state.paused = false;
@@ -1386,13 +1618,13 @@ a:focus-visible {
   function speakSegmentChunk(segIdx, chunkIdx, runId) {
     if (runId !== state.runId) return;
     if (segIdx >= state.segments.length) {
-      stopAll("Finished reading briefing");
+      var pack = getPack();
+      stopAll(pack ? pack.status_done : "Finished reading briefing");
       return;
     }
 
     var seg = state.segments[segIdx];
     if (chunkIdx >= seg.chunks.length) {
-      // Small natural pause between stories/sections
       setTimeout(function () {
         if (runId !== state.runId) return;
         speakSegmentChunk(segIdx + 1, 0, runId);
@@ -1410,9 +1642,9 @@ a:focus-visible {
     var chosenVoice = getSelectedVoice();
     if (chosenVoice) {
       utt.voice = chosenVoice;
-      utt.lang = chosenVoice.lang || "en-GB";
+      utt.lang = chosenVoice.lang || (state.lang === "yue" ? "zh-HK" : "en-GB");
     } else {
-      utt.lang = "en-GB";
+      utt.lang = state.lang === "yue" ? "zh-HK" : "en-GB";
     }
     utt.rate = getRate();
     utt.pitch = 1.0;
@@ -1425,7 +1657,6 @@ a:focus-visible {
     utt.onerror = function (ev) {
       if (runId !== state.runId) return;
       if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
-      // Skip problematic chunk cleanly instead of stalling the briefing
       speakSegmentChunk(segIdx, chunkIdx + 1, runId);
     };
 
@@ -1433,6 +1664,7 @@ a:focus-visible {
   }
 
   function startFrom(segIndex) {
+    if (!supportsSpeech) return;
     if (!state.segments.length) buildSegments();
     if (!state.segments.length) return;
     var clamped = Math.max(0, Math.min(segIndex, state.segments.length - 1));
@@ -1464,18 +1696,66 @@ a:focus-visible {
     return dir > 0 ? state.segments.length - 1 : 0;
   }
 
-  // Restore saved playback rate preference
+  function setLanguage(lang) {
+    if (!i18nData || !i18nData[lang]) return;
+    var wasPlaying = state.speaking || state.paused;
+    var resumeSegId = (wasPlaying && state.segments[state.currentIndex]) ? state.segments[state.currentIndex].id : "";
+
+    state.lang = lang;
+    try {
+      localStorage.setItem("briefing-lang", lang);
+    } catch (err) {
+      // ignore storage errors
+    }
+
+    if (wasPlaying) stopAll();
+    applyLanguageToDom(lang);
+    buildSegments();
+    populateVoices();
+    updateUI();
+
+    if (wasPlaying && resumeSegId && supportsSpeech) {
+      startFrom(findSegmentIndexById(resumeSegId));
+    }
+  }
+
+  // Restore saved playback rate & language
   try {
     var savedRate = localStorage.getItem("briefing-rate");
     if (savedRate && rateSelect) {
-      var hasOpt = false;
       for (var r = 0; r < rateSelect.options.length; r++) {
-        if (rateSelect.options[r].value === savedRate) hasOpt = true;
+        if (rateSelect.options[r].value === savedRate) {
+          rateSelect.value = savedRate;
+          break;
+        }
       }
-      if (hasOpt) rateSelect.value = savedRate;
+    }
+    var savedLang = localStorage.getItem("briefing-lang");
+    if (savedLang && i18nData && i18nData[savedLang]) {
+      state.lang = savedLang;
     }
   } catch (err) {
     // ignore storage errors
+  }
+
+  // Bind language toggle buttons
+  for (var lb = 0; lb < langButtons.length; lb++) {
+    langButtons[lb].addEventListener("click", function () {
+      var target = this.getAttribute("data-lang");
+      if (target && target !== state.lang) {
+        setLanguage(target);
+      }
+    });
+  }
+
+  if (!supportsSpeech) {
+    showNote("Built-in speech is unavailable in this browser. Open this page in Microsoft Edge and press Ctrl + Shift + U to listen.");
+    toggleBtn.disabled = true;
+    if (rateSelect) rateSelect.disabled = true;
+    if (voiceSelect) voiceSelect.disabled = true;
+    applyLanguageToDom(state.lang);
+    buildSegments();
+    return;
   }
 
   toggleBtn.addEventListener("click", function () {
@@ -1524,8 +1804,7 @@ a:focus-visible {
         // ignore storage errors
       }
       if (state.speaking) {
-        var idx = Math.max(0, state.currentIndex);
-        startFrom(idx);
+        startFrom(Math.max(0, state.currentIndex));
       }
     });
   }
@@ -1533,18 +1812,16 @@ a:focus-visible {
   if (voiceSelect) {
     voiceSelect.addEventListener("change", function () {
       try {
-        localStorage.setItem("briefing-voice-name", voiceSelect.value);
+        localStorage.setItem("briefing-voice-" + state.lang, voiceSelect.value);
       } catch (err) {
         // ignore storage errors
       }
       if (state.speaking) {
-        var idx = Math.max(0, state.currentIndex);
-        startFrom(idx);
+        startFrom(Math.max(0, state.currentIndex));
       }
     });
   }
 
-  // Per-story quick-listen buttons
   document.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".story-listen") : null;
     if (!btn) return;
@@ -1559,11 +1836,10 @@ a:focus-visible {
     }
   });
 
-  // Cancel cleanly when leaving the page
   window.addEventListener("beforeunload", function () { stopAll(); });
   window.addEventListener("pagehide", function () { stopAll(); });
 
-  // Initialize
+  applyLanguageToDom(state.lang);
   buildSegments();
   populateVoices();
   if (typeof synth.addEventListener === "function") {

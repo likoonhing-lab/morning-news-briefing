@@ -458,7 +458,7 @@ a:focus-visible {
 
 .reader-status {
   margin-left: 0.25rem;
-  max-width: 175px;
+  max-width: 145px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 0.78rem;
@@ -468,9 +468,54 @@ a:focus-visible {
 
 .reader-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   min-width: 0;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  height: 2.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper-elevated);
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn + .lang-btn {
+  border-left: 1px solid var(--rule);
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.lang-btn.is-active {
+  background: var(--ink);
+  color: #fcfaf5;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .reader-field select {
@@ -492,7 +537,7 @@ a:focus-visible {
 }
 
 .reader-voice-field select {
-  max-width: 172px;
+  max-width: 158px;
   text-overflow: ellipsis;
 }
 
@@ -501,6 +546,17 @@ a:focus-visible {
   margin: 0.15rem 0 0;
   font-size: 0.78rem;
   color: var(--accent);
+}
+
+/* Hong Kong Traditional Chinese typography when Cantonese mode is selected */
+html[lang="zh-HK"] body {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang HK", "Microsoft JhengHei", "Heiti TC", Georgia, serif;
+  line-height: 1.88;
+  letter-spacing: 0.015em;
+}
+
+html[lang="zh-HK"] .story-body {
+  line-height: 1.92;
 }
 
 /* Gentle live highlight while reading aloud */
